@@ -21,10 +21,10 @@ type Line = { text: string; tone: "cmd" | "ok" | "success" | "dim"; progress: nu
 
 const PIPELINE: Line[] = [
   { text: '$ elmoorx deploy --app "تطبيق توصيل"', tone: "cmd", progress: 8 },
-  { text: "→ تحليل المتطلبات واختيار المعمارية ... تم", tone: "ok", progress: 26 },
-  { text: "→ توليد واجهة Flutter + Next.js ... تم", tone: "ok", progress: 48 },
-  { text: "→ بناء خدمة Rust على Docker ... تم", tone: "ok", progress: 68 },
-  { text: "→ نشر على Render + إشعارات لحظية ... تم", tone: "ok", progress: 88 },
+  { text: "← تحليل المتطلبات واختيار المعمارية ... تم", tone: "ok", progress: 26 },
+  { text: "← توليد واجهة Flutter + Next.js ... تم", tone: "ok", progress: 48 },
+  { text: "← بناء خدمة Rust على Docker ... تم", tone: "ok", progress: 68 },
+  { text: "← نشر على Render + إشعارات لحظية ... تم", tone: "ok", progress: 88 },
   { text: "✔ مشروعك أصبح مباشراً — متاح للمعاينة الآن", tone: "success", progress: 100 },
 ];
 
@@ -269,8 +269,12 @@ export default function Hero() {
             </div>
 
             <p className="mt-3 text-muted text-[14.5px] leading-8 max-w-xl">
-              {hero.sub ||
-                "ElmoorX شريكك الموثوق في الخدمات البرمجية — تطوير تطبيقات الموبايل والويب، سوق لتأجير الأنظمة الجاهزة، وجهاز تسويق متكامل يعمل لحساب مشروعك."}
+              {hero.sub || (
+                <>
+                  <bdi className="font-bold text-content">ElmoorX</bdi> شريكك الموثوق في الخدمات البرمجية — تطوير تطبيقات
+                  الموبايل والويب، سوق لتأجير الأنظمة الجاهزة، وجهاز تسويق متكامل يعمل لحساب مشروعك.
+                </>
+              )}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -339,14 +343,17 @@ export default function Hero() {
                   </span>
                 </div>
                 <div
-                  className="rounded-[1.05rem] bg-[color-mix(in_srgb,var(--bg)_80%,var(--surface))] border border-line px-5 pt-3.5 pb-4 font-mono text-[12.5px] leading-7 min-h-[210px] flex flex-col"
+                  className="rounded-[1.05rem] bg-[color-mix(in_srgb,var(--bg)_80%,var(--surface))] border border-line px-4 sm:px-5 pt-3.5 pb-4 font-mono text-[11px] sm:text-[12.5px] leading-7 h-[250px] flex flex-col"
                   dir="ltr"
                 >
-                  <div className="flex-1">
+                  {/* fixed-height viewport — the card never resizes; the text
+                   * itself scrolls upward inside it (log-tail style) */}
+                  <div className="term-viewport relative flex-1 flex flex-col justify-end overflow-hidden">
                     {lines.map((l, i) => (
                       <div key={`${i}-${l.text}`} className="flex gap-2 animate-rise">
                         <span className="text-faint select-none">{String(i + 1).padStart(2, "0")}</span>
                         <span
+                          dir={l.tone === "cmd" ? "ltr" : "rtl"}
                           className={
                             l.tone === "success"
                               ? "text-success font-bold"

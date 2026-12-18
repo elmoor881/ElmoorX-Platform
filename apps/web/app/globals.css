@@ -778,6 +778,15 @@ select.input option {
   box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
 }
 
+/* نافذة الطرفية ثابتة الارتفاع — النص يتحرك لأعلى داخلها مع تلاشي
+ * رقيق عند الحافة العلوية (تعمل مع كل الثيمات لأنها تقصّ المحتوى نفسه) */
+.term-viewport {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 30px);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
 /* زر العودة للأعلى */
 .back-to-top {
   position: fixed;
