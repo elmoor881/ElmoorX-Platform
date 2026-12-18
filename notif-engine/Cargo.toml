@@ -1,0 +1,15 @@
+[package]
+name = "elmoorx-notif-engine"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+axum = { version = "0.8", features = ["ws"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "time", "sync"] }
+serde_json = "1"
+jsonwebtoken = "9"
+futures-util = "0.3"
+uuid = { version = "1", features = ["v4"] }
+
+[profile.release]
+opt-level = 2

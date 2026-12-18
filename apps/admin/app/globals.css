@@ -1,0 +1,497 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Inter first (Latin), Arabic glyphs fall through to IBM Plex Sans Arabic —
+     the exact typography pair specified by the official ElmoorX design kit */
+  --font-sans: var(--font-latin), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-x), var(--font-latin), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-mono-x);
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-content: var(--text-1);
+  --color-muted: var(--text-2);
+  --color-faint: var(--text-3);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-silver: var(--silver);
+  --color-bloom: var(--bloom);
+}
+
+/* ElmoorX Admin — «Cyber Glass» v7 tokens (same official identity as the
+   user platform): Primary #00A3FF · Cyan #38BDF8 · Silver #DCE5F2 · Midnight #04060E */
+:root,
+[data-theme="dark"] {
+  --bg: #04060E;
+  --surface: #0A1120;
+  --elevated: #0D1626;
+  --primary: #00A3FF;
+  --secondary: #38BDF8;
+  --accent: #3B82F6;
+  --gold: #38BDF8;
+  --gold-light: #7DD3FC;
+  --silver: #DCE5F2;
+  --purple-light: #7DD3FC;
+  --bloom: #7DD3FC;
+  --silver-grad-a: #FFFFFF;
+  --silver-grad-b: #DCE5F2;
+  --silver-grad-c: #93A4C4;
+  --text-1: #F2F7FD;
+  --text-2: #98A8C6;
+  --text-3: #5D6D8E;
+  --border: rgba(125, 178, 255, 0.13);
+  --border-strong: rgba(125, 200, 255, 0.32);
+  --success: #34D399;
+  --warning: #FBBF24;
+  --danger: #F87171;
+  --on-primary: #FFFFFF;
+  --primary-soft: rgba(0, 163, 255, 0.13);
+  --secondary-soft: rgba(56, 189, 248, 0.13);
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --warning-soft: rgba(251, 191, 36, 0.13);
+  --success-soft: rgba(52, 211, 153, 0.13);
+  --shadow-card: 0 10px 32px -12px rgba(2, 8, 20, 0.7);
+  --shadow-raised: 0 18px 48px -16px rgba(1, 10, 26, 0.85), 0 0 0 1px rgba(56, 189, 248, 0.22);
+  --glow-primary: radial-gradient(circle, rgba(0, 163, 255, 0.3), transparent 65%);
+  --glow-secondary: radial-gradient(circle, rgba(56, 189, 248, 0.17), transparent 65%);
+  --glow-accent: radial-gradient(circle, rgba(59, 130, 246, 0.15), transparent 65%);
+  --glow-color-primary: rgba(0, 163, 255, 0.3);
+  --glow-color-secondary: rgba(56, 189, 248, 0.17);
+  --glow-color-accent: rgba(59, 130, 246, 0.15);
+  --btn-primary-bg: linear-gradient(135deg, #38BDF8 0%, #00A3FF 52%, #2E7CF6 100%);
+  --header-bg: rgba(4, 6, 14, 0.82);
+  --scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #EEF4FB;
+  --surface: #ffffff;
+  --elevated: #ffffff;
+  --primary: #0077D9;
+  --secondary: #0E9BE1;
+  --accent: #2563EB;
+  --gold: #0891B2;
+  --gold-light: #38BDF8;
+  --silver: #43536E;
+  --purple-light: #7CB8EF;
+  --bloom: #7CB8EF;
+  --silver-grad-a: #13121C;
+  --silver-grad-b: #3C3F55;
+  --silver-grad-c: #5C6078;
+  --text-1: #0B1526;
+  --text-2: #48596F;
+  --text-3: #77889F;
+  --border: rgba(14, 84, 140, 0.14);
+  --border-strong: rgba(10, 102, 168, 0.38);
+  --success: #059669;
+  --warning: #B45309;
+  --danger: #DC2626;
+  --on-primary: #ffffff;
+  --primary-soft: rgba(0, 119, 217, 0.1);
+  --secondary-soft: rgba(14, 155, 225, 0.1);
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --danger-soft: rgba(220, 38, 38, 0.09);
+  --warning-soft: rgba(180, 83, 9, 0.1);
+  --success-soft: rgba(5, 150, 105, 0.09);
+  --shadow-card: 0 8px 24px -12px rgba(15, 42, 80, 0.14);
+  --shadow-raised: 0 16px 40px -16px rgba(15, 42, 80, 0.2), 0 0 0 1px rgba(0, 119, 217, 0.15);
+  --glow-primary: radial-gradient(circle, rgba(0, 119, 217, 0.12), transparent 65%);
+  --glow-secondary: radial-gradient(circle, rgba(56, 189, 248, 0.08), transparent 65%);
+  --glow-accent: radial-gradient(circle, rgba(59, 130, 246, 0.11), transparent 65%);
+  --glow-color-primary: rgba(0, 119, 217, 0.12);
+  --glow-color-secondary: rgba(56, 189, 248, 0.08);
+  --glow-color-accent: rgba(59, 130, 246, 0.11);
+  --btn-primary-bg: linear-gradient(135deg, #0E9BE1 0%, #00A3FF 55%, #0077D9 100%);
+  --header-bg: rgba(255, 255, 255, 0.85);
+  --scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: var(--scheme);
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+}
+
+body {
+  background:
+    radial-gradient(1050px 520px at 88% -10%, var(--glow-color-primary), transparent 62%),
+    radial-gradient(760px 400px at 6% 108%, var(--glow-color-secondary), transparent 56%),
+    radial-gradient(720px 380px at 50% 116%, var(--glow-color-accent), transparent 55%),
+    var(--bg);
+  color: var(--text-1);
+  font-family: var(--font-latin), var(--font-arabic), system-ui, sans-serif;
+  min-height: 100vh;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  overflow-x: clip;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 32%, transparent);
+  color: var(--text-1);
+}
+
+/* global keyboard focus ring (a11y baseline) */
+a:focus-visible,
+summary:focus-visible,
+[role="button"]:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 0.6rem;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* primitives */
+.card {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--elevated) 55%, transparent), color-mix(in srgb, var(--surface) 96%, transparent));
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  box-shadow: var(--shadow-card);
+}
+.card-elevated {
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+.card-hover {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s, box-shadow 0.35s;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  box-shadow: var(--shadow-raised), 0 0 26px -6px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+.glass-strong {
+  background: color-mix(in srgb, var(--elevated) 88%, transparent);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(18px);
+  border-radius: 1.4rem;
+  box-shadow: var(--shadow-card);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.25s, background 0.25s, border-color 0.25s, color 0.25s, filter 0.2s;
+  white-space: nowrap;
+  user-select: none;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none !important;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+.btn-primary {
+  background: var(--btn-primary-bg, var(--primary));
+  color: var(--on-primary);
+  box-shadow: 0 8px 22px -8px color-mix(in srgb, var(--primary) 70%, transparent);
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.05) saturate(1.06);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--secondary);
+  border-color: color-mix(in srgb, var(--secondary) 45%, transparent);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--secondary-soft);
+  transform: translateY(-2px);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--text-2);
+  border-color: var(--border);
+}
+.btn-ghost:hover:not(:disabled) {
+  color: var(--text-1);
+  border-color: var(--border-strong);
+  background: color-mix(in srgb, var(--primary) 7%, transparent);
+}
+.btn-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 35%, transparent);
+}
+.btn-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 18%, transparent);
+}
+.btn-sm {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.76rem;
+  border-radius: 0.65rem;
+}
+
+.input {
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--bg) 55%, var(--surface));
+  border: 1px solid var(--border);
+  color: var(--text-1);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+  font-size: 0.87rem;
+}
+.input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+.input::placeholder {
+  color: var(--text-3);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--elevated) 60%, transparent);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+/* hot chip — solar accent (was missing: used by services page) */
+.chip-hot {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+/* decorative grid background (used by the admin login page) */
+.grid-bg {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--text-2) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--text-2) 9%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, black 55%, transparent 100%);
+}
+
+/* Bloom field — faint royal star-sparks (زاهٍ) */
+.bloom-bg {
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 24%, color-mix(in srgb, var(--gold) 55%, transparent), transparent 100%),
+    radial-gradient(1.3px 1.3px at 28% 78%, color-mix(in srgb, var(--bloom, var(--primary)) 50%, transparent), transparent 100%),
+    radial-gradient(1.8px 1.8px at 46% 12%, color-mix(in srgb, var(--primary) 60%, transparent), transparent 100%),
+    radial-gradient(1.2px 1.2px at 64% 58%, color-mix(in srgb, var(--gold) 45%, transparent), transparent 100%),
+    radial-gradient(1.7px 1.7px at 82% 30%, color-mix(in srgb, var(--bloom, var(--primary)) 55%, transparent), transparent 100%),
+    radial-gradient(1.4px 1.4px at 90% 82%, color-mix(in srgb, var(--primary) 50%, transparent), transparent 100%),
+    radial-gradient(1.3px 1.3px at 8% 64%, color-mix(in srgb, var(--gold) 40%, transparent), transparent 100%),
+    radial-gradient(1.5px 1.5px at 55% 92%, color-mix(in srgb, var(--bloom, var(--primary)) 45%, transparent), transparent 100%);
+}
+
+@keyframes glow-ring {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+.animate-glow {
+  animation: glow-ring 3.5s ease-in-out infinite;
+}
+
+/* Bloom card — premium surface with an electric blue→cyan gradient border */
+.card-bloom {
+  border: 1px solid transparent;
+  border-radius: 1.05rem;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--elevated) 88%, transparent), color-mix(in srgb, var(--surface) 96%, transparent)) padding-box,
+    linear-gradient(135deg, color-mix(in srgb, var(--primary) 60%, transparent), color-mix(in srgb, var(--bloom, var(--primary)) 45%, transparent) 55%, color-mix(in srgb, var(--gold) 55%, transparent)) border-box;
+  box-shadow: var(--shadow-card);
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--primary) 4%, var(--bloom, var(--primary)) 50%, var(--gold) 118%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(115deg, #7DD3FC 10%, #00A3FF 55%, #2E7CF6 120%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-silver-gradient {
+  background: linear-gradient(115deg, var(--silver-grad-a) 15%, var(--silver-grad-b) 60%, var(--silver-grad-c) 120%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.table-elmoorx {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.84rem;
+}
+.table-elmoorx th {
+  text-align: start;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--text-3);
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.table-elmoorx td {
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  color: var(--text-2);
+  vertical-align: middle;
+}
+.table-elmoorx tbody tr {
+  transition: background 0.15s;
+}
+.table-elmoorx tbody tr:hover {
+  background: color-mix(in srgb, var(--primary) 4%, transparent);
+}
+.table-elmoorx tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* back-to-top floating button */
+.back-to-top {
+  position: fixed;
+  inset-inline-end: 1.15rem;
+  bottom: 1.15rem;
+  z-index: 60;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--elevated) 92%, transparent);
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+  box-shadow: var(--shadow-raised);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s, border-color 0.25s;
+}
+.back-to-top:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+.back-to-top:active {
+  transform: scale(0.94);
+}
+
+@keyframes pulse-dot-k {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 45%, transparent); }
+  70% { box-shadow: 0 0 0 8px transparent; }
+}
+.pulse-dot {
+  animation: pulse-dot-k 2s infinite;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-toast {
+  animation: toast-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-rise {
+  animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.skeleton {
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--border) 55%, transparent) 40%,
+    color-mix(in srgb, var(--border-strong) 70%, transparent) 50%,
+    color-mix(in srgb, var(--border) 55%, transparent) 60%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-sh 1.6s linear infinite;
+  border-radius: 0.75rem;
+}
+@keyframes skeleton-sh {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pulse-dot,
+  .skeleton,
+  .animate-toast,
+  .animate-rise {
+    animation: none !important;
+  }
+  .card-hover,
+  .btn,
+  .back-to-top {
+    transition: none !important;
+  }
+  .card-hover:hover {
+    transform: none;
+  }
+}
+
+
+/* الشعار حسب الوضع — الرسم الرسمي على الداكن، الحبر الكحلي على الفاتح */
+.emblem-light { display: none; }
+[data-theme="light"] .emblem-light { display: block; }
+[data-theme="light"] .emblem-dark { display: none; }

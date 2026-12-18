@@ -1,0 +1,25 @@
+# ElmoorX — Next.js user platform (container 1: elmoorx-web)
+FROM node:20-alpine AS deps
+WORKDIR /app
+COPY apps/web/package.json apps/web/package-lock.json ./apps/web/
+RUN cd apps/web && npm ci
+
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY --from=deps /app/apps/web/node_modules ./apps/web/node_modules
+COPY apps/web ./apps/web
+ENV NEXT_TELEMETRY_DISABLED=1
+RUN cd apps/web && npm run build
+
+FROM node:20-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV PORT=3000
+ENV BACKEND_URL=http://backend:4000
+ENV ADMIN_URL=http://admin:3001
+ENV ENGINE_URL=http://notif-engine:4001
+COPY --from=builder /app/apps/web ./apps/web
+EXPOSE 3000
+WORKDIR /app/apps/web
+CMD ["node", "server.mjs"]

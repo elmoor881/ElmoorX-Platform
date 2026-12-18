@@ -1,0 +1,22 @@
+# ElmoorX — Next.js admin panel (container 2: elmoorx-admin)
+FROM node:20-alpine AS deps
+WORKDIR /app
+COPY apps/admin/package.json apps/admin/package-lock.json ./apps/admin/
+RUN cd apps/admin && npm ci
+
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY --from=deps /app/apps/admin/node_modules ./apps/admin/node_modules
+COPY apps/admin ./apps/admin
+ENV NEXT_TELEMETRY_DISABLED=1
+RUN cd apps/admin && npm run build
+
+FROM node:20-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV PORT=3001
+COPY --from=builder /app/apps/admin ./apps/admin
+EXPOSE 3001
+WORKDIR /app/apps/admin
+CMD ["npx", "next", "start", "-p", "3001"]

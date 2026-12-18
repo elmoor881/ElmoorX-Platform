@@ -1,0 +1,87 @@
+# ElmoorX — full platform, 5 dedicated containers
+# تشغيل: docker compose up -d --build
+#
+#   elmoorx-web          → http://localhost:3000   (واجهة المستخدم + الوكيل الموحد)
+#   elmoorx-admin        → http://localhost:3001/admin  (لوحة الأدمن — تُدار عبر 3000/admin)
+#   elmoorx-api          → http://localhost:4000   (الخادم الخلفي Rust)
+#   elmoorx-notif-engine → http://localhost:4001   (محرك الإشعارات اللحظية WebSocket)
+#   elmoorx-db           → PostgreSQL 16
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: elmoorx-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-elmoorx}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-elmoorx_change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-elmoorx}
+    volumes:
+      - ./docker/db/init.sql:/docker-entrypoint-initdb.d/10-init.sql:ro
+      - elmoorx_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-elmoorx}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: elmoorx-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-elmoorx}:${POSTGRES_PASSWORD:-elmoorx_change_me}@db:5432/${POSTGRES_DB:-elmoorx}
+      JWT_SECRET: ${JWT_SECRET:-change-this-secret}
+      NOTIF_ENGINE_URL: http://notif-engine:4001
+      RENDER_API_KEY: ${RENDER_API_KEY:-}
+      RENDER_OWNER_ID: ${RENDER_OWNER_ID:-}
+    ports:
+      - "4000:4000"
+
+  notif-engine:
+    build:
+      context: ./notif-engine
+      dockerfile: Dockerfile
+    container_name: elmoorx-notif-engine
+    restart: unless-stopped
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-change-this-secret}
+    ports:
+      - "4001:4001"
+
+  admin:
+    build:
+      context: ./apps/admin
+      dockerfile: Dockerfile
+    container_name: elmoorx-admin
+    restart: unless-stopped
+    environment:
+      PORT: 3001
+    expose:
+      - "3001"
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    container_name: elmoorx-web
+    restart: unless-stopped
+    depends_on:
+      - backend
+      - admin
+      - notif-engine
+    environment:
+      BACKEND_URL: http://backend:4000
+      ADMIN_URL: http://admin:3001
+      ENGINE_URL: http://notif-engine:4001
+      PORT: 3000
+    ports:
+      - "3000:3000"
+
+volumes:
+  elmoorx_pgdata:

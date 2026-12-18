@@ -1,0 +1,30 @@
+# Node
+node_modules/
+.next/
+out/
+
+# Rust build artifacts
+backend/target/
+notif-engine/target/
+target/
+
+# Runtime data (SQLite databases are created at runtime)
+backend/data/
+*.db
+*.db-shm
+*.db-wal
+
+# Environment secrets
+.env
+scripts/.deploy_env
+
+# Sandbox-only artifacts
+skills/
+upload/
+file:*/
+scripts/
+
+# Misc
+.DS_Store
+*.log
+tool-results/

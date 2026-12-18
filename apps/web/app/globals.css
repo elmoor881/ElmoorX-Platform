@@ -1,0 +1,952 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Inter first (Latin), Arabic glyphs fall through to IBM Plex Sans Arabic —
+     the exact typography pair of the official ElmoorX kit v7 */
+  --font-sans: var(--font-latin), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-x), var(--font-latin), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-mono-x);
+
+  /* ElmoorX semantic tokens — resolved at runtime from [data-theme] */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-content: var(--text-1);
+  --color-muted: var(--text-2);
+  --color-faint: var(--text-3);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-silver: var(--silver);
+  --color-bloom: var(--bloom);
+}
+
+/* ==========================================================================
+   ElmoorX Identity v7 — «CYBER GLASS» (أزرق كهربائي × فضي معدني × ليل عميق)
+   المطابقة الكاملة لكيت الهوية الرسمي الجديد:
+   Electric Blue #00A3FF · Cyber Blue #3B82F6 · Cyber Cyan #38BDF8
+   Metallic Silver #DCE5F2 · Midnight #081220
+   نظام زجاجي احترافي كامل: شفافية + ضباب خلفي + حافة عاكسة علوية + توهج أزرق.
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --bg: #04060E;
+  --bg-2: #060B18;
+  --surface: #0A1120;
+  --elevated: #0D1626;
+  --primary: #00A3FF;
+  --secondary: #38BDF8;
+  --accent: #3B82F6;
+  --deep: #2E7CF6;
+  --gold: #38BDF8;            /* كيان «الزر المميز» — سماوي كهربائي في v7 */
+  --gold-light: #7DD3FC;
+  --silver: #DCE5F2;
+  --bloom: #7DD3FC;           /* لون التوهج الناعم */
+  --text-1: #F2F7FD;
+  --text-2: #98A8C6;
+  --text-3: #5D6D8E;
+  --border: rgba(125, 178, 255, 0.13);
+  --border-strong: rgba(125, 200, 255, 0.32);
+  --success: #34D399;
+  --warning: #FBBF24;
+  --danger: #F87171;
+  --on-primary: #FFFFFF;
+  --primary-soft: rgba(0, 163, 255, 0.13);
+  --secondary-soft: rgba(56, 189, 248, 0.13);
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --warning-soft: rgba(251, 191, 36, 0.13);
+  --success-soft: rgba(52, 211, 153, 0.13);
+
+  /* الزجاج */
+  --glass-bg: linear-gradient(158deg, rgba(17, 32, 60, 0.62), rgba(7, 13, 28, 0.48));
+  --glass-bg-strong: linear-gradient(158deg, rgba(20, 38, 70, 0.88), rgba(9, 17, 34, 0.78));
+  --glass-spec: rgba(190, 227, 255, 0.11);
+  --glass-border: rgba(140, 197, 255, 0.15);
+  --glass-blur: 18px;
+
+  /* التوهجات */
+  --glow-primary: 0 0 42px rgba(0, 163, 255, 0.32);
+  --glow-soft: 0 0 60px rgba(56, 189, 248, 0.14);
+  --shadow-card: 0 18px 50px -22px rgba(2, 8, 20, 0.9);
+  --shadow-pop: 0 24px 70px -18px rgba(1, 10, 26, 0.95), 0 0 0 1px rgba(140, 197, 255, 0.08);
+
+  /* الخلفية المسرحية */
+  --aurora-a: rgba(0, 163, 255, 0.14);
+  --aurora-b: rgba(56, 189, 248, 0.09);
+  --aurora-c: rgba(46, 124, 246, 0.10);
+  --grid-line: rgba(120, 176, 255, 0.05);
+  --dot: rgba(125, 178, 255, 0.10);
+
+  /* ألوان التمييز لكل عنصر (بطاقات/أيقونات) — عائلة الهوية الزرقاء */
+  --a1: #38BDF8;
+  --a2: #00A3FF;
+  --a3: #2E7CF6;
+  --a4: #7DD3FC;
+  --a5: #60A5FA;
+  --a6: #9FB9E8;
+}
+
+[data-theme="light"] {
+  --bg: #EEF4FB;
+  --bg-2: #F6F9FE;
+  --surface: #FFFFFF;
+  --elevated: #FFFFFF;
+  --primary: #0077D9;
+  --secondary: #0E9BE1;
+  --accent: #2563EB;
+  --deep: #1D4ED8;
+  --gold: #0891B2;
+  --gold-light: #38BDF8;
+  --silver: #43536E;
+  --bloom: #7CB8EF;
+  --text-1: #0B1526;
+  --text-2: #48596F;
+  --text-3: #77889F;
+  --border: rgba(14, 84, 140, 0.14);
+  --border-strong: rgba(10, 102, 168, 0.38);
+  --success: #059669;
+  --warning: #B45309;
+  --danger: #DC2626;
+  --on-primary: #FFFFFF;
+  --primary-soft: rgba(0, 119, 217, 0.10);
+  --secondary-soft: rgba(14, 155, 225, 0.10);
+  --accent-soft: rgba(37, 99, 235, 0.10);
+  --danger-soft: rgba(220, 38, 38, 0.09);
+  --warning-soft: rgba(180, 83, 9, 0.10);
+  --success-soft: rgba(5, 150, 105, 0.10);
+
+  --glass-bg: linear-gradient(158deg, rgba(255, 255, 255, 0.86), rgba(244, 249, 255, 0.66));
+  --glass-bg-strong: linear-gradient(158deg, rgba(255, 255, 255, 0.96), rgba(240, 247, 255, 0.88));
+  --glass-spec: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(30, 100, 160, 0.16);
+  --glass-blur: 16px;
+
+  --glow-primary: 0 10px 32px -8px rgba(0, 119, 217, 0.38);
+  --glow-soft: 0 10px 44px -10px rgba(56, 189, 248, 0.25);
+  --shadow-card: 0 16px 40px -20px rgba(15, 42, 80, 0.22);
+  --shadow-pop: 0 24px 60px -18px rgba(15, 42, 80, 0.28), 0 0 0 1px rgba(30, 100, 160, 0.10);
+
+  --aurora-a: rgba(0, 163, 255, 0.10);
+  --aurora-b: rgba(56, 189, 248, 0.08);
+  --aurora-c: rgba(59, 130, 246, 0.07);
+  --grid-line: rgba(30, 90, 150, 0.06);
+  --dot: rgba(30, 90, 150, 0.10);
+
+  --a1: #0E9BE1;
+  --a2: #0077D9;
+  --a3: #2563EB;
+  --a4: #0891B2;
+  --a5: #3B82F6;
+  --a6: #64748B;
+}
+
+/* ===================== الأساس ===================== */
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-1);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* المسرح: أورورا زرقاء عميقة (مُثبَّتة، بطيئة، خلف كل شيء) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 42% at 82% 6%, var(--aurora-a) 0%, transparent 100%),
+    radial-gradient(30% 34% at 8% 16%, var(--aurora-c) 0%, transparent 100%),
+    radial-gradient(46% 40% at 50% 108%, var(--aurora-b) 0%, transparent 100%),
+    radial-gradient(24% 26% at 18% 84%, var(--aurora-c) 0%, transparent 100%);
+  filter: blur(10px);
+  animation: aurora-drift 46s ease-in-out infinite alternate;
+}
+
+/* نجوم خافتة جداً فوق الأورورا */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(1.4px 1.4px at 22% 28%, var(--dot) 50%, transparent 51%),
+    radial-gradient(1px 1px at 68% 12%, var(--dot) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 84% 66%, var(--dot) 50%, transparent 51%),
+    radial-gradient(1px 1px at 12% 58%, var(--dot) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 44% 82%, var(--dot) 50%, transparent 51%),
+    radial-gradient(1px 1px at 92% 36%, var(--dot) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 34% 6%, var(--dot) 50%, transparent 51%),
+    radial-gradient(1px 1px at 58% 46%, var(--dot) 50%, transparent 51%);
+}
+
+::selection {
+  background: rgba(0, 163, 255, 0.32);
+  color: var(--text-1);
+}
+
+/* أشرطة تمرير زجاجية */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(90, 150, 220, 0.35) transparent;
+}
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.35), rgba(59, 130, 246, 0.30));
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ===================== الزجاج ===================== */
+
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.5);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.5);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-card), inset 0 1px 0 0 var(--glass-spec);
+}
+
+.glass-strong {
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  backdrop-filter: blur(24px) saturate(1.6);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-pop), inset 0 1px 0 0 var(--glass-spec);
+}
+
+.glass-nav {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 12px 40px -18px rgba(1, 10, 26, 0.65), inset 0 1px 0 0 rgba(190, 227, 255, 0.06);
+}
+
+.glass-rail {
+  background: linear-gradient(180deg, rgba(13, 26, 50, 0.72), rgba(6, 12, 26, 0.6));
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
+  border-inline-end: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 0 var(--glass-spec);
+}
+[data-theme="light"] .glass-rail {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(245, 250, 255, 0.8));
+}
+
+/* ===================== الأزرار ===================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.68rem 1.35rem;
+  border-radius: 0.9rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease, filter 0.25s ease;
+  isolation: isolate;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.btn:disabled,
+.btn[data-disabled="true"] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 163, 255, 0.35), var(--glow-primary);
+}
+
+/* لمعة عابرة عند المرور */
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform: translateX(-130%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  width: 60%;
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+.btn:hover::after {
+  transform: translateX(240%) skewX(-18deg);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #38BDF8 0%, #00A3FF 52%, #2E7CF6 100%);
+  color: #fff;
+  border: 1px solid rgba(140, 210, 255, 0.4);
+  box-shadow: 0 8px 26px -8px rgba(0, 163, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+}
+.btn-primary:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 10px 34px -6px rgba(0, 163, 255, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transform: translateY(-1px);
+}
+
+/* زر «السماوي المميز» — الدور الذي كان ذهبياً في الهوية القديمة */
+.btn-gold {
+  background: linear-gradient(135deg, #22D3EE 0%, #00A3FF 55%, #0077D9 100%);
+  color: #fff;
+  border: 1px solid rgba(125, 220, 255, 0.45);
+  box-shadow: 0 8px 26px -8px rgba(34, 211, 238, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.btn-gold:hover {
+  filter: brightness(1.09);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 34px -6px rgba(34, 211, 238, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.btn-secondary {
+  background: var(--elevated);
+  color: var(--text-1);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 1px 0 var(--glass-spec);
+}
+.btn-secondary:hover {
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow: var(--glow-soft), inset 0 1px 0 var(--glass-spec);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-2);
+  border: 1px solid transparent;
+}
+.btn-ghost:hover {
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-color: var(--border);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #FB7185, #EF4444);
+  color: #fff;
+  border: 1px solid rgba(252, 165, 165, 0.4);
+  box-shadow: 0 8px 24px -8px rgba(239, 68, 68, 0.45);
+}
+.btn-danger:hover {
+  filter: brightness(1.08);
+}
+
+.btn-lg {
+  padding: 0.9rem 1.9rem;
+  font-size: 1rem;
+  border-radius: 1rem;
+}
+
+.btn-sm {
+  padding: 0.42rem 0.9rem;
+  font-size: 0.8rem;
+  border-radius: 0.7rem;
+}
+.btn-sm::after {
+  display: none;
+}
+
+/* ===================== البطاقات ===================== */
+
+.card {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.45);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.45);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.1rem;
+  box-shadow: var(--shadow-card), inset 0 1px 0 0 var(--glass-spec);
+  position: relative;
+}
+
+.card-hover {
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1.2), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-5px);
+  border-color: rgba(56, 189, 248, 0.42);
+  box-shadow: 0 26px 60px -20px rgba(1, 12, 30, 0.95), var(--glow-soft), inset 0 1px 0 0 var(--glass-spec);
+}
+
+.card-elevated {
+  background: var(--elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 1.1rem;
+  box-shadow: var(--shadow-pop);
+}
+
+/* حد متدرج متحرك للمحتوى المميز */
+.card-bloom {
+  position: relative;
+  border-radius: 1.15rem;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.5);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.5);
+  box-shadow: var(--shadow-card);
+}
+.card-bloom::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(130deg, rgba(56, 189, 248, 0.75), rgba(0, 163, 255, 0.35) 30%, rgba(125, 211, 252, 0.6) 60%, rgba(59, 130, 246, 0.55));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: bloom-rotate 7s linear infinite;
+  pointer-events: none;
+}
+
+/* ===================== الرقائق والشارات ===================== */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-2);
+  background: var(--secondary-soft);
+  border: 1px solid var(--border);
+  line-height: 1.6;
+}
+
+.chip-gold {
+  color: var(--gold-light);
+  background: rgba(34, 211, 238, 0.12);
+  border-color: rgba(56, 189, 248, 0.4);
+  text-shadow: 0 0 18px rgba(56, 189, 248, 0.5);
+}
+
+.chip-hot {
+  color: #fff;
+  background: linear-gradient(135deg, #00A3FF, #2E7CF6);
+  border-color: rgba(140, 210, 255, 0.5);
+  box-shadow: 0 4px 16px -4px rgba(0, 163, 255, 0.55);
+}
+
+.badge-active {
+  color: var(--success);
+  background: var(--success-soft);
+  border: 1px solid color-mix(in srgb, var(--success) 32%, transparent);
+}
+
+.badge-featured {
+  color: var(--secondary);
+  background: var(--secondary-soft);
+  border: 1px solid color-mix(in srgb, var(--secondary) 34%, transparent);
+}
+
+.badge-premium {
+  color: var(--gold-light);
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(0, 163, 255, 0.10));
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  text-shadow: 0 0 20px rgba(56, 189, 248, 0.55);
+}
+
+/* ===================== المدخلات ===================== */
+
+.input {
+  width: 100%;
+  padding: 0.72rem 1rem;
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  border: 1px solid var(--border);
+  color: var(--text-1);
+  font-size: 0.92rem;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+  box-shadow: inset 0 2px 8px rgba(2, 10, 26, 0.22);
+}
+.input::placeholder {
+  color: var(--text-3);
+}
+.input:focus {
+  outline: none;
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: 0 0 0 3px rgba(0, 163, 255, 0.18), var(--glow-soft);
+  background: color-mix(in srgb, var(--elevated) 72%, transparent);
+}
+select.input option {
+  background: var(--elevated);
+  color: var(--text-1);
+}
+
+/* ===================== التنقل ===================== */
+
+.navlink {
+  position: relative;
+  color: var(--text-2);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.2rem;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+.navlink::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #38BDF8, #00A3FF);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.24s ease;
+}
+.navlink:hover {
+  color: var(--text-1);
+}
+.navlink:hover::after,
+.navlink[data-active="true"]::after {
+  transform: scaleX(1);
+}
+.navlink[data-active="true"] {
+  color: var(--primary);
+}
+
+/* ===================== النصوص المتدرجة ===================== */
+
+.text-gradient {
+  background: linear-gradient(105deg, #EAF3FF 0%, #7DD3FC 45%, #00A3FF 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme="light"] .text-gradient {
+  background: linear-gradient(105deg, #0B3B66 0%, #0E9BE1 55%, #00A3FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.text-silver-gradient {
+  background: linear-gradient(180deg, #FFFFFF 0%, #DCE5F2 55%, #93A4C4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme="light"] .text-silver-gradient {
+  background: linear-gradient(180deg, #24344E 0%, #48596F 60%, #66788F 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(120deg, #7DD3FC, #00A3FF 55%, #2E7CF6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 34px rgba(56, 189, 248, 0.3);
+}
+[data-theme="light"] .text-gold-gradient {
+  background: linear-gradient(120deg, #0E9BE1, #00A3FF 60%, #2563EB);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* ===================== الزخارف التقنية ===================== */
+
+/* شبكة هندسية خافتة */
+.grid-bg {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(75% 70% at 50% 40%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(75% 70% at 50% 40%, #000 30%, transparent 100%);
+}
+
+/* نقاط تقنية */
+.dots-bg {
+  background-image: radial-gradient(var(--dot) 1.1px, transparent 1.1px);
+  background-size: 26px 26px;
+}
+
+/* نجوم ملكية خافتة */
+.bloom-bg {
+  background-image:
+    radial-gradient(1.6px 1.6px at 18% 24%, rgba(125, 211, 252, 0.35) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 72% 16%, rgba(56, 189, 248, 0.30) 50%, transparent 51%),
+    radial-gradient(2px 2px at 86% 62%, rgba(125, 211, 252, 0.28) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 30% 78%, rgba(0, 163, 255, 0.26) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 55% 55%, rgba(125, 211, 252, 0.22) 50%, transparent 51%);
+}
+
+/* فاصل مضيء بمنتهيات ناعمة (الدور الذي كان flourish الذهبي) */
+.flourish {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55), rgba(0, 163, 255, 0.7), rgba(56, 189, 248, 0.55), transparent);
+}
+.flourish::before,
+.flourish::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  transform: translateY(-50%) rotate(45deg);
+  background: linear-gradient(135deg, #7DD3FC, #00A3FF);
+  border-radius: 1px;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+}
+.flourish::before {
+  inset-inline-start: calc(50% - 60px);
+}
+.flourish::after {
+  inset-inline-end: calc(50% - 60px);
+}
+
+/* إطار بطاقة الشعار المسرحية */
+.brand-frame {
+  position: relative;
+  border-radius: 1.6rem;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  background:
+    radial-gradient(80% 90% at 50% 8%, rgba(0, 163, 255, 0.13), transparent 70%),
+    linear-gradient(165deg, rgba(16, 32, 62, 0.85), rgba(6, 12, 26, 0.9));
+  box-shadow: var(--shadow-pop), inset 0 1px 0 0 var(--glass-spec);
+}
+
+.brand-rail {
+  display: flex;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* ===================== الجداول ===================== */
+
+.table-elmoorx {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.88rem;
+}
+.table-elmoorx th {
+  text-align: start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+  text-transform: uppercase;
+  padding: 0.7rem 0.9rem;
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
+  border-bottom: 1px solid var(--border-strong);
+  white-space: nowrap;
+}
+.table-elmoorx th:first-child {
+  border-start-start-radius: 0.8rem;
+}
+.table-elmoorx th:last-child {
+  border-start-end-radius: 0.8rem;
+}
+.table-elmoorx td {
+  padding: 0.8rem 0.9rem;
+  color: var(--text-2);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.table-elmoorx tbody tr {
+  transition: background 0.18s ease;
+}
+.table-elmoorx tbody tr:hover {
+  background: var(--primary-soft);
+}
+.table-elmoorx tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ===================== الحالات والتحميل ===================== */
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--elevated) 70%, transparent);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(125, 190, 255, 0.10), rgba(125, 210, 255, 0.18), rgba(125, 190, 255, 0.10), transparent);
+  animation: shimmer 1.7s infinite;
+}
+.shimmer {
+  background: linear-gradient(100deg, var(--text-3) 20%, var(--text-1) 40%, var(--text-3) 60%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-text 3.2s linear infinite;
+}
+
+.pulse-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--success);
+  box-shadow: 0 0 10px var(--success);
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 99px;
+  border: 1px solid var(--success);
+  animation: pulse-ring 2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+/* ظهور عند التمرير */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.65, 0.25, 1), transform 0.7s cubic-bezier(0.2, 0.65, 0.25, 1);
+  will-change: opacity, transform;
+}
+.reveal[data-visible="true"],
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* مؤشر الكاتب الآلي */
+.caret {
+  display: inline-block;
+  width: 2.5px;
+  height: 1.05em;
+  margin-inline-start: 2px;
+  vertical-align: -0.15em;
+  background: linear-gradient(180deg, #7DD3FC, #00A3FF);
+  border-radius: 2px;
+  animation: caret-blink 1s step-end infinite;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+}
+
+/* زر العودة للأعلى */
+.back-to-top {
+  position: fixed;
+  inset-inline-start: 1.15rem;
+  bottom: 1.15rem;
+  z-index: 60;
+  width: 42px;
+  height: 42px;
+  border-radius: 0.9rem;
+  display: grid;
+  place-items: center;
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border-strong);
+  color: var(--secondary);
+  box-shadow: var(--shadow-pop);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.3s ease;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+}
+.back-to-top[data-show="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+.back-to-top:hover {
+  box-shadow: var(--glow-primary);
+  color: var(--primary);
+}
+
+.copy-flash {
+  animation: copy-flash 0.45s ease;
+}
+
+/* ===================== الحركات ===================== */
+
+@keyframes aurora-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-2.5%, 2%, 0) scale(1.06); }
+  100% { transform: translate3d(2%, -1.5%, 0) scale(1.02); }
+}
+@keyframes bloom-rotate {
+  0% { filter: hue-rotate(0deg); opacity: 0.9; }
+  50% { opacity: 1; }
+  100% { filter: hue-rotate(18deg); opacity: 0.9; }
+}
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+@keyframes shimmer-text {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+@keyframes caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes copy-flash {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+  100% { box-shadow: 0 0 0 12px rgba(52, 211, 153, 0); }
+}
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes glow-breathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes orbit-sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-float { animation: float-soft 7s ease-in-out infinite; }
+.animate-glow { animation: glow-breathe 4.5s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 22s linear infinite; }
+.animate-orbit { animation: orbit-sweep 18s linear infinite; }
+.animate-rise { animation: rise-in 0.75s cubic-bezier(0.2, 0.65, 0.25, 1) both; }
+.animate-toast { animation: toast-in 0.3s cubic-bezier(0.2, 0.65, 0.25, 1) both; }
+.animate-aurora { animation: aurora-drift 40s ease-in-out infinite alternate; }
+.animate-marquee { animation: marquee-x 36s linear infinite; }
+
+/* احترام تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal,
+  .reveal.is-visible {
+    transition: none;
+  }
+}
+
+/* ===================== تجويفات وإصلاحات عامة ===================== */
+
+.dvh-100 {
+  min-height: 100dvh;
+}
+
+/* عناوين العرض الكبيرة */
+.display-1 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+/* نص الشعار «BUILD • INNOVATE • GROW» */
+.tagline-track {
+  letter-spacing: 0.32em;
+}
+
+/* كتلة كود مزخرفة */
+.code-orn {
+  font-family: var(--font-mono);
+  color: var(--secondary);
+  opacity: 0.85;
+  text-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+}
+
+/* الشعار حسب الوضع — الرسم الرسمي على الداكن، الحبر الكحلي على الفاتح */
+.emblem-light {
+  display: none;
+}
+[data-theme="light"] .emblem-light {
+  display: block;
+}
+[data-theme="light"] .emblem-dark {
+  display: none;
+}
+
+/* تباينات الوضع الفاتح */
+[data-theme="light"] .chip-gold {
+  color: #0E7490;
+  background: rgba(6, 182, 212, 0.10);
+  border-color: rgba(8, 145, 178, 0.4);
+  text-shadow: none;
+}
+[data-theme="light"] .btn-ghost {
+  color: #3A4A62;
+}

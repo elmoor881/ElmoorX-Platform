@@ -1,0 +1,17 @@
+# ElmoorX — Rust API backend (container 3: elmoorx-api)
+FROM rust:1-slim AS builder
+WORKDIR /build
+RUN apt-get update && apt-get install -y pkg-config libssl-dev && rm -rf /var/lib/apt/lists/*
+COPY backend/Cargo.toml backend/Cargo.lock* ./
+# pre-build deps for caching
+RUN mkdir src && echo "fn main() {}" > src/main.rs && cargo build --release && rm -rf src
+COPY backend/src ./src
+RUN touch src/main.rs && cargo build --release
+
+FROM debian:bookworm-slim AS runner
+WORKDIR /app
+RUN apt-get update && apt-get install -y ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY --from=builder /build/target/release/elmoorx-backend /app/elmoorx-backend
+ENV BIND=0.0.0.0:4000
+EXPOSE 4000
+CMD ["/app/elmoorx-backend"]
