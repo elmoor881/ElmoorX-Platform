@@ -4,6 +4,7 @@ import "./globals.css";
 import { AuthProvider } from "@/lib/auth";
 import { ThemeProvider, themeInitScript } from "@/lib/theme";
 import { ToastProvider } from "@/components/ui/Toast";
+import CommandPalette from "@/components/ui/CommandPalette";
 import ServiceWorker from "@/components/ServiceWorker";
 import BackToTop from "@/components/BackToTop";
 import Onboarding from "@/components/Onboarding";
@@ -129,6 +130,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Suspense fallback={null}>
                 <RouteProgress />
               </Suspense>
+              <CommandPalette />
               <BackToTop />
               <ServiceWorker />
               <Onboarding />

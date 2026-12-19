@@ -1,22 +1,32 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, KeyRound } from "lucide-react";
 import { api } from "@/lib/api";
 import type { RentProject } from "@/lib/types";
 import Reveal from "@/components/Reveal";
 import ProjectCard from "@/components/ui/ProjectCard";
+import { CardsSkeleton, SectionOffline, SyncLine } from "@/components/ui/SectionConn";
 
-/** Rent marketplace preview — full section for the home page. */
+/** Rent marketplace preview — sync lifecycle: skeleton → retry → cards. */
 export default function RentPreview() {
   const [projects, setProjects] = useState<RentProject[]>([]);
+  const [state, setState] = useState<"loading" | "error" | "ok">("loading");
+
+  const load = useCallback(() => {
+    setState("loading");
+    api<{ projects: RentProject[] }>("/api/rentals/projects")
+      .then((d) => {
+        setProjects(d.projects.slice(0, 3));
+        setState("ok");
+      })
+      .catch(() => setState("error"));
+  }, []);
 
   useEffect(() => {
-    api<{ projects: RentProject[] }>("/api/rentals/projects")
-      .then((d) => setProjects(d.projects.slice(0, 3)))
-      .catch(() => {});
-  }, []);
+    load();
+  }, [load]);
 
   return (
     <section id="rent" className="relative py-14 sm:py-16 border-y border-line bg-surface/40">
@@ -42,13 +52,24 @@ export default function RentPreview() {
           </Reveal>
         </div>
 
-        <div className="mt-7 grid gap-4 md:grid-cols-3">
-          {projects.map((p, idx) => (
-            <Reveal key={p.id} delay={idx * 80}>
-              <ProjectCard project={p} />
-            </Reveal>
-          ))}
-        </div>
+        {(state === "loading" || state === "error") && (
+          <div className="mb-6">
+            <SyncLine label="RENT_MARKET" />
+          </div>
+        )}
+
+        {state === "loading" && <CardsSkeleton count={3} />}
+        {state === "error" && <SectionOffline label="أنظمة الإيجار" onRetry={load} />}
+
+        {state === "ok" && projects.length > 0 && (
+          <div className="mt-7 grid gap-4 md:grid-cols-3">
+            {projects.map((p, idx) => (
+              <Reveal key={p.id} delay={idx * 80}>
+                <ProjectCard project={p} />
+              </Reveal>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

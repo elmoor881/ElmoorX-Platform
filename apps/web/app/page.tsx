@@ -53,7 +53,7 @@ export default function Home() {
       />
       <Navbar />
       <main>
-        {/* 1. Hero — midnight stage + live pipeline terminal */}
+        {/* 1. Hero — midnight brand stage + live presence chips */}
         <Hero />
 
         {/* tech marquee */}

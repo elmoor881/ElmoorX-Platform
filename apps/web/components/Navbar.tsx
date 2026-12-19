@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, X, LayoutDashboard, Download, Smartphone, ShieldCheck, LogIn, Sparkles } from "lucide-react";
+import { Menu, X, LayoutDashboard, Download, Smartphone, ShieldCheck, LogIn, Sparkles, Search } from "lucide-react";
 import Logo from "./Logo";
 import { useAuth } from "@/lib/auth";
 import { realtime } from "@/lib/realtime";
@@ -138,6 +138,15 @@ export default function Navbar() {
         </div>
 
         <div className="hidden lg:flex items-center gap-2">
+          <button
+            onClick={() => window.dispatchEvent(new Event("elmoorx:palette"))}
+            className="flex items-center gap-2.5 rounded-xl border border-line bg-[color-mix(in_srgb,var(--surface)_55%,transparent)] px-3 h-9 text-[12.5px] text-muted hover:text-content hover:border-line-strong transition-colors"
+            aria-label="البحث السريع (Ctrl+K)"
+          >
+            <Search size={14} className="text-secondary" />
+            بحث سريع
+            <span className="cmdk-kbd" aria-hidden>⌘K</span>
+          </button>
           <ThemeToggle compact />
           {installEvt && (
             <button onClick={() => installEvt.prompt()} className="btn btn-ghost btn-sm" title="ثبّت التطبيق على جهازك">
@@ -176,6 +185,13 @@ export default function Navbar() {
         </div>
 
         <div className="lg:hidden flex items-center gap-2">
+          <button
+            className="grid place-items-center w-11 h-11 rounded-xl border border-line text-content hover:border-line-strong hover:text-primary transition-colors"
+            onClick={() => window.dispatchEvent(new Event("elmoorx:palette"))}
+            aria-label="البحث السريع"
+          >
+            <Search size={19} />
+          </button>
           <ThemeToggle compact />
           <button
             className="grid place-items-center w-11 h-11 rounded-xl border border-line text-content hover:border-line-strong hover:text-primary transition-colors"

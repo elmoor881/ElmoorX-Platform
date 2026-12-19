@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, MonitorPlay, PlayCircle, FlaskConical, Globe } from "lucide-react";
 import { api, egp } from "@/lib/api";
@@ -8,6 +8,7 @@ import type { RentProject } from "@/lib/types";
 import Reveal from "@/components/Reveal";
 import Badge from "@/components/ui/Badge";
 import { accentFor } from "@/components/ui/icons";
+import { CardsSkeleton, SectionOffline, SyncLine } from "@/components/ui/SectionConn";
 
 /**
  * Rich idle showcase for the demos section — an animated browser mockup
@@ -121,21 +122,27 @@ function DemoIdleShowcase({ pending }: { pending: RentProject[] }) {
   );
 }
 
-/** Demo projects — only systems whose demo_url is actually configured. */
+/** Demo projects — only systems whose demo_url is actually configured.
+ *  Sync lifecycle: skeleton → retryable error → live demos / idle showcase. */
 export default function DemoPreview() {
   const [projects, setProjects] = useState<RentProject[]>([]);
   const [allRentals, setAllRentals] = useState<RentProject[]>([]);
-  const [loaded, setLoaded] = useState(false);
+  const [state, setState] = useState<"loading" | "error" | "ok">("loading");
 
-  useEffect(() => {
+  const load = useCallback(() => {
+    setState("loading");
     api<{ projects: RentProject[] }>("/api/rentals/projects")
       .then((d) => {
         setAllRentals(d.projects.filter((p) => p.active));
         setProjects(d.projects.filter((p) => p.active && p.demo_url).slice(0, 3));
+        setState("ok");
       })
-      .catch(() => {})
-      .finally(() => setLoaded(true));
+      .catch(() => setState("error"));
   }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
 
   return (
     <section id="demos" className="py-11 sm:py-14 border-y border-line bg-surface/40">
@@ -160,7 +167,16 @@ export default function DemoPreview() {
           </Reveal>
         </div>
 
-        {projects.length ? (
+        {(state === "loading" || state === "error") && (
+          <div className="mb-6">
+            <SyncLine label="LIVE_DEMOS" />
+          </div>
+        )}
+
+        {state === "loading" && <CardsSkeleton count={3} />}
+        {state === "error" && <SectionOffline label="النسخ التجريبية" onRetry={load} />}
+
+        {state === "ok" && projects.length ? (
           <div className="mt-7 grid gap-4 md:grid-cols-3">
             {projects.map((p, idx) => {
               const [c1, c2] = accentFor(p.id);
@@ -188,13 +204,11 @@ export default function DemoPreview() {
               );
             })}
           </div>
-        ) : (
-          loaded && (
-            <div className="mt-8">
-              <DemoIdleShowcase pending={allRentals.slice(0, 5)} />
-            </div>
-          )
-        )}
+        ) : state === "ok" ? (
+          <div className="mt-8">
+            <DemoIdleShowcase pending={allRentals.slice(0, 5)} />
+          </div>
+        ) : null}
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Crown } from "lucide-react";
 import { api, egp } from "@/lib/api";
@@ -8,22 +8,31 @@ import type { RentProject } from "@/lib/types";
 import Reveal from "@/components/Reveal";
 import { RentIcon, accentFor } from "@/components/ui/icons";
 import Badge from "@/components/ui/Badge";
+import { RowsSkeleton, SectionOffline, SyncLine } from "@/components/ui/SectionConn";
 
-/** Featured projects — the 3 most premium rentable systems (real data). */
+/** Featured projects — the 3 most premium rentable systems (real data).
+ *  Full sync lifecycle: skeleton → retryable connection error → content. */
 export default function FeaturedProjects() {
   const [projects, setProjects] = useState<RentProject[]>([]);
+  const [state, setState] = useState<"loading" | "error" | "ok">("loading");
 
-  useEffect(() => {
+  const load = useCallback(() => {
+    setState("loading");
     api<{ projects: RentProject[] }>("/api/rentals/projects")
       .then((d) => {
         const active = d.projects.filter((p) => p.active);
         const featured = [...active].sort((a, b) => b.deposit_egp - a.deposit_egp).slice(0, 3);
         setProjects(featured);
+        setState("ok");
       })
-      .catch(() => {});
+      .catch(() => setState("error"));
   }, []);
 
-  if (!projects.length) return null;
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  if (state === "ok" && !projects.length) return null;
 
   return (
     <section id="featured" className="py-14 sm:py-16">
@@ -45,8 +54,18 @@ export default function FeaturedProjects() {
           </Reveal>
         </div>
 
-        <div className="mt-7 space-y-4">
-          {projects.map((p, idx) => {
+        {(state === "loading" || state === "error") && (
+          <div className="mb-6">
+            <SyncLine label="FEATURED_SYSTEMS" />
+          </div>
+        )}
+
+        {state === "loading" && <RowsSkeleton count={3} />}
+        {state === "error" && <SectionOffline label="المشاريع المميزة" onRetry={load} />}
+
+        {state === "ok" && (
+          <div className="mt-7 space-y-4">
+            {projects.map((p, idx) => {
             const [c1, c2] = accentFor(p.id);
             const techs = p.tech.split("+").map((t) => t.trim()).filter(Boolean);
             return (
@@ -91,7 +110,8 @@ export default function FeaturedProjects() {
               </Reveal>
             );
           })}
-        </div>
+          </div>
+        )}
       </div>
     </section>
   );
