@@ -10,13 +10,16 @@ import {
 import { useAuth } from "@/lib/auth";
 import { useTheme } from "@/lib/theme";
 import { useToast } from "@/components/ui/Toast";
+import { api } from "@/lib/api";
+import { ServiceIcon } from "@/components/ui/icons";
+import type { Service } from "@/lib/types";
 
 /* ============================================================
  * ElmoorX QuickOps — لوحة أوامر عائمة (⌘K / Ctrl+K)
  * بحث ضبابي + تنقل بلوحة المفاتيح بالكامل + HUD زجاجي.
  * ============================================================ */
 
-type Group = "التنقل" | "الحساب" | "إجراءات";
+type Group = "التنقل" | "خدمات" | "الحساب" | "إجراءات";
 
 interface Cmd {
   id: string;
@@ -55,6 +58,7 @@ export default function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [sel, setSel] = useState(0);
+  const [services, setServices] = useState<Service[]>([]);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
 
@@ -72,7 +76,18 @@ export default function CommandPalette() {
     [close, router]
   );
 
-  /* ---- command set (auth + theme aware) ---- */
+  /* ---- live services (fetched once per session, palette is optional sugar) ---- */
+  useEffect(() => {
+    let alive = true;
+    api<{ services: Service[] }>("/api/services")
+      .then((d) => alive && setServices(d.services.filter((s) => s.active)))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  /* ---- command set (auth + theme + services aware) ---- */
   const cmds = useMemo<Cmd[]>(() => {
     const nav: Cmd[] = [
       { id: "home", label: "الرئيسية", hint: "/", group: "التنقل", icon: <Home size={16} />, run: () => go("/"), keywords: "home main landing" },
@@ -115,8 +130,18 @@ export default function CommandPalette() {
       },
     ];
 
-    return [...nav, ...account, ...actions];
-  }, [user, resolved, setMode, toast, go, close]);
+    const svc: Cmd[] = services.map((s) => ({
+      id: `svc-${s.id}`,
+      label: s.name,
+      hint: `${(s.price_egp / 1000).toFixed(0)}K EGP`,
+      group: "خدمات",
+      icon: <ServiceIcon category={s.category} size={16} />,
+      run: () => go(`/services/${s.slug}`),
+      keywords: `service ${s.slug} ${s.category} اطلب`,
+    }));
+
+    return [...nav, ...svc, ...account, ...actions];
+  }, [user, resolved, setMode, toast, go, close, services]);
 
   /* ---- fuzzy filter ---- */
   const filtered = useMemo(() => {
@@ -194,7 +219,7 @@ export default function CommandPalette() {
 
   if (!open) return null;
 
-  const GROUPS: Group[] = ["التنقل", "الحساب", "إجراءات"];
+  const GROUPS: Group[] = ["التنقل", "خدمات", "الحساب", "إجراءات"];
 
   return (
     <div className="cmdk-overlay" role="presentation" onClick={close}>
@@ -247,7 +272,7 @@ export default function CommandPalette() {
                 <div key={g}>
                   <div className="cmdk-group-label" dir="rtl">
                     <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-faint me-1.5" dir="ltr">
-                      {g === "التنقل" ? "NAV" : g === "الحساب" ? "ACCOUNT" : "ACTION"}
+                      {g === "التنقل" ? "NAV" : g === "خدمات" ? "SVC" : g === "الحساب" ? "ACCOUNT" : "ACTION"}
                     </span>
                     {g}
                   </div>

@@ -1053,6 +1053,42 @@ select.input option {
   animation: copy-flash 0.45s ease;
 }
 
+/* ===================== شريط الطلب الثابت (صفحة تفاصيل الخدمة — موبايل) ===================== */
+
+@media (max-width: 1023px) {
+  .svc-order-bar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 55;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 1rem;
+    padding-bottom: calc(0.7rem + env(safe-area-inset-bottom, 0px));
+    background: var(--glass-bg-strong);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    border-top: 1px solid var(--border-strong);
+    box-shadow: 0 -14px 34px -18px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* إزاحة زر العودة للأعلى فوق الشريط في الموبايل */
+@media (max-width: 1023px) {
+  body.has-sticky-cta .back-to-top {
+    bottom: calc(1.15rem + 66px + env(safe-area-inset-bottom, 0px));
+  }
+  body.has-sticky-cta main {
+    padding-bottom: 96px;
+  }
+  body.has-sticky-cta footer {
+    padding-bottom: calc(1rem + 96px);
+  }
+}
+
+
 /* ===================== الحركات ===================== */
 
 @keyframes aurora-drift {
