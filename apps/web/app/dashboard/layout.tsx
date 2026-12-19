@@ -120,7 +120,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </button>
         </div>
 
-        <nav className="p-3.5 space-y-0.5 grow overflow-y-auto">
+        <nav className="p-3 space-y-0 grow overflow-y-auto">
           {NAV.map((item, i) => {
             const active = pathname === item.href;
             const [from, title] = GROUP_TITLES.find(([start]) => start === i) || [null, null];
@@ -128,12 +128,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             return (
               <div key={item.href}>
                 {showTitle && title && (
-                  <div className="pt-4 pb-1.5 px-4 text-[10.5px] font-black tracking-wide text-faint uppercase">{title}</div>
+                  <div className="pt-3 pb-1 px-4 text-[10.5px] font-black tracking-wide text-faint uppercase">{title}</div>
                 )}
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className={`relative flex items-center gap-3 px-4 py-2.5 rounded-xl text-[13.5px] font-bold transition-all ${
+                  className={`relative flex items-center gap-3 px-4 py-2 rounded-xl text-[13.5px] font-bold transition-all ${
                     active
                       ? "text-white shadow-[0_10px_24px_-10px_color-mix(in_srgb,var(--primary)_75%,transparent)]"
                       : "text-muted hover:text-content hover:bg-[color-mix(in_srgb,var(--primary)_6%,transparent)]"
@@ -154,10 +154,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           })}
         </nav>
 
-        <div className="p-3.5 border-t border-line space-y-2.5">
+        <div className="p-3 border-t border-line space-y-2">
           <Link
             href="/dashboard/wallet"
-            className="card-elevated p-4 block card-hover !rounded-2xl"
+            className="card-elevated p-3.5 block card-hover !rounded-2xl"
             onClick={() => setOpen(false)}
           >
             <div className="flex items-center gap-2 text-[11.5px] text-muted">
@@ -191,7 +191,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               logout();
               router.push("/");
             }}
-            className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-[13.5px] font-bold text-danger hover:bg-[var(--danger-soft)] transition-colors"
+            className="w-full flex items-center gap-3 px-4 py-2 rounded-xl text-[13.5px] font-bold text-danger hover:bg-[var(--danger-soft)] transition-colors"
           >
             <LogOut size={17} />
             تسجيل الخروج

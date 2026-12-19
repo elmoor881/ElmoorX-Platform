@@ -148,7 +148,7 @@ export default function WalletPage() {
                   </div>
                 </div>
                 <span className={`font-black tnum text-[14px] shrink-0 ${t.amount_egp >= 0 ? "text-success" : "text-danger"}`} dir="ltr">
-                  {t.amount_egp >= 0 ? "+" : "−"}{Math.abs(t.amount_egp).toLocaleString("en-US")} EGP
+                  {t.amount_egp >= 0 ? "+" : "−"}{egp(Math.abs(t.amount_egp))}
                 </span>
               </div>
             ))}

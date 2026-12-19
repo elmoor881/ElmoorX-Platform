@@ -96,7 +96,7 @@ export default function InvoicesPage() {
                   <td className={`font-black tnum ${t.amount_egp >= 0 ? "text-success" : "text-danger"}`} dir="ltr">
                     <span className="flex items-center gap-1">
                       {t.amount_egp >= 0 ? <ArrowDownLeft size={13} /> : <ArrowUpRight size={13} />}
-                      {Math.abs(t.amount_egp).toLocaleString("en-US")} EGP
+                      {egp(Math.abs(t.amount_egp))}
                     </span>
                   </td>
                   <td>

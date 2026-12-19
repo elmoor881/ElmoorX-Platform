@@ -61,7 +61,9 @@ export function egp(n: number): string {
 export function fmtDate(iso: string): string {
   if (!iso) return "—";
   try {
-    return new Date(iso).toLocaleDateString("ar-EG", {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "—";
+    return d.toLocaleDateString("ar-EG", {
       year: "numeric",
       month: "long",
       day: "numeric",
@@ -74,7 +76,9 @@ export function fmtDate(iso: string): string {
 export function fmtDateTime(iso: string): string {
   if (!iso) return "—";
   try {
-    return new Date(iso).toLocaleString("ar-EG", {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "—";
+    return d.toLocaleString("ar-EG", {
       month: "short",
       day: "numeric",
       hour: "2-digit",

@@ -60,7 +60,9 @@ export function egp(n: number): string {
 export function fmtDate(iso: string): string {
   if (!iso) return "—";
   try {
-    return new Date(iso).toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" });
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "—";
+    return d.toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" });
   } catch {
     return iso;
   }
@@ -69,7 +71,9 @@ export function fmtDate(iso: string): string {
 export function fmtDateTime(iso: string): string {
   if (!iso) return "—";
   try {
-    return new Date(iso).toLocaleString("ar-EG", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "—";
+    return d.toLocaleString("ar-EG", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
   } catch {
     return iso;
   }

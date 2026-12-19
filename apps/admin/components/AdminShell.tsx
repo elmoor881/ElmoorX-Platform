@@ -116,19 +116,19 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           </button>
         </div>
 
-        <nav className="p-3.5 space-y-0.5 overflow-y-auto grow">
+        <nav className="p-3 space-y-0 overflow-y-auto grow">
           {NAV.map((item, i) => {
             const active = pathname === item.href;
             const found = GROUPS.find(([start]) => start === i);
             return (
               <div key={item.href}>
                 {found && (
-                  <div className="pt-4 pb-1.5 px-4 text-[10.5px] font-black tracking-wide text-faint uppercase">{found[1]}</div>
+                  <div className="pt-3 pb-1 px-4 text-[10.5px] font-black tracking-wide text-faint uppercase">{found[1]}</div>
                 )}
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className={`relative flex items-center gap-3 px-4 py-2.5 rounded-xl text-[13.5px] font-bold transition-all ${
+                  className={`relative flex items-center gap-3 px-4 py-2 rounded-xl text-[13.5px] font-bold transition-all ${
                     active
                       ? "text-white shadow-[0_10px_24px_-10px_color-mix(in_srgb,var(--primary)_75%,transparent)]"
                       : "text-muted hover:text-content hover:bg-[color-mix(in_srgb,var(--primary)_6%,transparent)]"
@@ -144,7 +144,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           })}
         </nav>
 
-        <div className="p-3.5 border-t border-line space-y-2.5">
+        <div className="p-3 border-t border-line space-y-2">
           <div className="flex items-center gap-2 px-2 text-[11px] text-faint">
             <Activity size={13} className={rtStatus === "open" ? "text-success" : "text-faint"} />
             {rtStatus === "open" ? (

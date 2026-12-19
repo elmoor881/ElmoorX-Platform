@@ -127,7 +127,7 @@ export default function AdminPaymentsPage() {
             <Search size={15} className="absolute top-1/2 -translate-y-1/2 start-3.5 text-faint" />
             <input
               className="input ps-10"
-              placeholder="ابحث بالاسم أو البريد أو الهاتف..."
+              placeholder="ابحث بالاسم أو البريد..."
               value={q}
               onChange={(e) => setQ(e.target.value)}
             />

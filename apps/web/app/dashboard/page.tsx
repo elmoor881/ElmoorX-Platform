@@ -151,7 +151,7 @@ export default function DashboardHome() {
                     <div className="text-[11px] text-faint">{fmtDateTime(t.created_at)}</div>
                   </div>
                   <span className={`font-black tnum text-[14px] ${t.amount_egp >= 0 ? "text-success" : "text-danger"}`} dir="ltr">
-                    {t.amount_egp >= 0 ? "+" : "−"}{Math.abs(t.amount_egp).toLocaleString("en-US")}
+                    {t.amount_egp >= 0 ? "+" : "−"}{egp(Math.abs(t.amount_egp))}
                   </span>
                 </div>
               ))}

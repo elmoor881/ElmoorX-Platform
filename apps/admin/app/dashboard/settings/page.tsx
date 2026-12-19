@@ -6,20 +6,20 @@ import { api } from "@/lib/api";
 import { realtime } from "@/lib/realtime";
 import { AdminToast } from "@/components/AdminShell";
 
-const FIELDS: Array<[string, string, "text" | "textarea"]> = [
-  ["site_name", "اسم الموقع", "text"],
-  ["tagline", "الشعار المختصر", "text"],
-  ["hero_title", "عنوان الواجهة الرئيسية", "text"],
-  ["hero_sub", "وصف الواجهة الرئيسية", "textarea"],
-  ["announcement", "الشريط الإعلاني (يظهر أعلى الموقع)", "text"],
-  ["phone", "رقم الهاتف", "text"],
-  ["whatsapp", "واتساب (بصيغة دولية بدون +)", "text"],
-  ["email", "البريد الإلكتروني", "text"],
-  ["address", "العنوان", "text"],
-  ["stat_projects", "إحصائية: عدد المشاريع", "text"],
-  ["stat_clients", "إحصائية: عدد العملاء", "text"],
-  ["stat_satisfaction", "إحصائية: نسبة الرضا %", "text"],
-  ["stat_rentals", "إحصائية: عدد الأنظمة المستأجرة", "text"],
+const FIELDS: Array<[string, string, "text" | "textarea", string]> = [
+  ["site_name", "اسم الموقع", "text", "ElmoorX"],
+  ["tagline", "الشعار المختصر", "text", "BUILD • INNOVATE • GROW"],
+  ["hero_title", "عنوان الواجهة الرئيسية", "text", "نحوّل فكرتك إلى تطبيق أو موقع احترافي"],
+  ["hero_sub", "وصف الواجهة الرئيسية", "textarea", "وصف مختصر لخدمات المنصة يظهر تحت العنوان الرئيسي"],
+  ["announcement", "الشريط الإعلاني (يظهر أعلى الموقع)", "text", "مثال: خصم 20% على أول طلب"],
+  ["phone", "رقم الهاتف", "text", "+20 1XX XXX XXXX"],
+  ["whatsapp", "واتساب (بصيغة دولية بدون +)", "text", "20XXXXXXXXXX"],
+  ["email", "البريد الإلكتروني", "text", "info@elmoorx.eg"],
+  ["address", "العنوان", "text", "القاهرة الجديدة، مصر"],
+  ["stat_projects", "إحصائية: عدد المشاريع", "text", "150"],
+  ["stat_clients", "إحصائية: عدد العملاء", "text", "85"],
+  ["stat_satisfaction", "إحصائية: نسبة الرضا %", "text", "98"],
+  ["stat_rentals", "إحصائية: عدد الأنظمة المستأجرة", "text", "40"],
 ];
 
 export default function AdminSettingsPage() {
@@ -90,19 +90,21 @@ export default function AdminSettingsPage() {
       </div>
 
       <div className="card p-7 space-y-4">
-        {FIELDS.map(([key, label, type]) => (
+        {FIELDS.map(([key, label, type, hint]) => (
           <div key={key} className="space-y-1.5">
             <label className="text-[13px] font-bold text-muted">{label}</label>
             {type === "textarea" ? (
               <textarea
                 rows={2}
                 className="input resize-none"
+                placeholder={hint}
                 value={settings[key] || ""}
                 onChange={(e) => setSettings({ ...settings, [key]: e.target.value })}
               />
             ) : (
               <input
                 className="input"
+                placeholder={hint}
                 value={settings[key] || ""}
                 onChange={(e) => setSettings({ ...settings, [key]: e.target.value })}
               />
