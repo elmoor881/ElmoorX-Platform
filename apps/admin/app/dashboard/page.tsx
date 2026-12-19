@@ -102,7 +102,7 @@ export default function AdminOverview() {
 
       <div className="grid gap-6 lg:grid-cols-5">
         {/* recent orders */}
-        <div className="lg:col-span-3 card p-6">
+        <div className="lg:col-span-3 card p-6 min-w-0">
           <h2 className="font-black text-content text-[15px] mb-5 flex items-center gap-2">
             <ShoppingBag size={16} className="text-primary" /> آخر الطلبات
           </h2>
@@ -135,7 +135,7 @@ export default function AdminOverview() {
         </div>
 
         {/* recent transactions */}
-        <div className="lg:col-span-2 card p-6">
+        <div className="lg:col-span-2 card p-6 min-w-0">
           <h2 className="font-black text-content text-[15px] mb-5 flex items-center gap-2">
             <Banknote size={16} className="text-success" /> آخر الحركات المالية
           </h2>

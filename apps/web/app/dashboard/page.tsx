@@ -91,8 +91,10 @@ export default function DashboardHome() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-5">
-        {/* orders progress */}
-        <div className="lg:col-span-3 card p-6">
+        {/* orders progress — min-w-0 lets the card shrink on phones (grid
+            items otherwise refuse to go below their min-content width and
+            spill horizontally past the viewport) */}
+        <div className="lg:col-span-3 card p-6 min-w-0">
           <div className="flex items-center justify-between mb-5">
             <h2 className="font-black text-content text-[15px]">آخر طلباتك</h2>
             <Link href="/dashboard/orders" className="text-[12px] text-primary font-bold flex items-center gap-1 hover:underline">
@@ -134,7 +136,7 @@ export default function DashboardHome() {
         </div>
 
         {/* recent transactions */}
-        <div className="lg:col-span-2 card p-6">
+        <div className="lg:col-span-2 card p-6 min-w-0">
           <div className="flex items-center justify-between mb-5">
             <h2 className="font-black text-content text-[15px]">آخر حركات المحفظة</h2>
             <Link href="/dashboard/wallet" className="text-[12px] text-primary font-bold flex items-center gap-1 hover:underline">

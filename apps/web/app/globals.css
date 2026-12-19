@@ -159,6 +159,9 @@
 html {
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
+  /* الزوائد الأفقية: قص نهائي على مستوى المستند نفسه — لا سحب أفقي
+     *  على أي هاتف مهما كان المتصفح (clip لا يكسر sticky ولا ينشئ حاوية تمرير) */
+  overflow-x: clip;
 }
 
 body {

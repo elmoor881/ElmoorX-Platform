@@ -11,8 +11,10 @@ export default function Tabs({
   active: string;
   onChange: (key: string) => void;
 }) {
+  // Filter chips wrap into tidy rows on phones — never a half-cut
+  // button or horizontal scroll on the mobile UI.
   return (
-    <div className="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <div className="flex flex-wrap gap-1.5">
       {tabs.map((t) => {
         const isActive = t.key === active;
         return (
