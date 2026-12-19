@@ -2,9 +2,10 @@
 
 @theme inline {
   /* Inter first (Latin), Arabic glyphs fall through to IBM Plex Sans Arabic —
-     the exact typography pair of the official ElmoorX kit v7 */
+     the exact typography pair of the official ElmoorX kit v7.
+     Display reuses the same Inter instance (one font file set, zero waste). */
   --font-sans: var(--font-latin), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display-x), var(--font-latin), ui-sans-serif, sans-serif;
+  --font-display: var(--font-latin), ui-sans-serif, sans-serif;
   --font-mono: var(--font-mono-x);
 
   /* ElmoorX semantic tokens — resolved at runtime from [data-theme] */
@@ -752,13 +753,17 @@ select.input option {
   animation: pulse-ring 2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
 }
 
-/* ظهور عند التمرير */
+/* ظهور عند التمرير — باتجاهات متعددة بحركة نابضية مرنة */
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
   transition: opacity 0.7s cubic-bezier(0.2, 0.65, 0.25, 1), transform 0.7s cubic-bezier(0.2, 0.65, 0.25, 1);
   will-change: opacity, transform;
 }
+.reveal-up    { transform: translateY(26px); }
+.reveal-start { transform: translateX(30px); }   /* من جهة البداية (يمين) */
+.reveal-end   { transform: translateX(-30px); }  /* من جهة النهاية (يسار) */
+.reveal-zoom  { transform: scale(0.92); }
+.reveal-fade  { transform: none; }
 .reveal[data-visible="true"],
 .reveal.is-visible {
   opacity: 1;
@@ -778,14 +783,111 @@ select.input option {
   box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
 }
 
-/* نافذة الطرفية ثابتة الارتفاع — النص يتحرك لأعلى داخلها مع تلاشي
- * رقيق عند الحافة العلوية (تعمل مع كل الثيمات لأنها تقصّ المحتوى نفسه) */
-.term-viewport {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30px);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 30px);
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
+/* ===================== التوست المركزي «HUD» ===================== */
+
+/* منصة الاستجابة — عائمة في منتصف الشاشة تماماً، لا تحجب النقر */
+.toast-stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  z-index: 95;
+  pointer-events: none;
+  padding: 1.25rem;
 }
+.toast-stage > * {
+  pointer-events: auto;
+}
+
+.toast-card {
+  animation: toast-center-in 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.toast-out {
+  animation: toast-center-out 0.3s cubic-bezier(0.4, 0, 0.7, 0.2) both;
+}
+
+/* زوايا HUD متوهجة */
+.toast-corner {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  filter: drop-shadow(0 0 6px currentColor);
+  opacity: 0.9;
+}
+
+@keyframes toast-center-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.9); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes toast-center-out {
+  to { opacity: 0; transform: scale(0.93) translateY(-8px); filter: blur(5px); }
+}
+
+/* ===================== شريط تقدم التنقل العلوي ===================== */
+
+.route-progress {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: 100;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.route-progress-track {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 3px;
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  overflow: hidden;
+}
+.route-progress-bar {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #2E7CF6, #00A3FF, #38BDF8);
+  box-shadow: 0 0 14px rgba(0, 163, 255, 0.85), 0 0 5px rgba(56, 189, 248, 0.9);
+  transition: width 0.18s ease-out;
+}
+.route-progress-label {
+  position: absolute;
+  top: 9px;
+  inset-inline-end: 14px;
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 3px 10px;
+  box-shadow: var(--shadow-card);
+}
+
+/* ===================== الشرائح العائمة حول المسرح ===================== */
+
+.chip-float-a { animation: chip-float-a 6.5s ease-in-out infinite; }
+.chip-float-b { animation: chip-float-b 7.5s ease-in-out infinite; }
+@keyframes chip-float-a {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+@keyframes chip-float-b {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  33% { transform: translateY(-7px) translateX(-4px); }
+  66% { transform: translateY(5px) translateX(3px); }
+}
+
+/* بارالاكس ناعم لمسرح الشعار (ديسكتوب فقط، يُفعَّل من JS) */
+.stage-parallax {
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* ظهور منبثق احترافي */
+.shadow-pop { box-shadow: var(--shadow-pop); }
 
 /* زر العودة للأعلى */
 .back-to-top {
@@ -891,6 +993,57 @@ select.input option {
 .animate-aurora { animation: aurora-drift 40s ease-in-out infinite alternate; }
 .animate-marquee { animation: marquee-x 36s linear infinite; }
 
+/* ===================== تخصيص الجهاز ===================== */
+
+/* الهاتف باللمس: لا هوفر لاصق — استجابة ضغط فورية واضحة بدلاً منه */
+@media (hover: none) {
+  .card-hover:hover {
+    transform: none;
+    box-shadow: var(--shadow-card);
+  }
+  .card-hover:active {
+    transform: scale(0.982);
+    border-color: rgba(56, 189, 248, 0.45);
+    transition: transform 0.1s ease, border-color 0.1s ease;
+  }
+  .btn:active {
+    transform: scale(0.965);
+  }
+  .btn:hover {
+    transform: none;
+  }
+  .btn:active::after {
+    transform: none;
+  }
+}
+
+/* موبايل: زجاج أخف وضباب أسرع — ضغط مكثف لأداء الرسوميات على الهاتف */
+@media (max-width: 640px) {
+  :root {
+    --glass-blur: 10px;
+  }
+  .glass-strong {
+    -webkit-backdrop-filter: blur(16px) saturate(1.45);
+    backdrop-filter: blur(16px) saturate(1.45);
+  }
+  .glass-nav {
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+  }
+  body::before {
+    filter: blur(5px);
+    animation-duration: 68s;
+  }
+  .toast-stage {
+    padding: 0.9rem;
+  }
+}
+
+/* شريط الأمان أسفل الشاشة (PWA / iPhone) */
+.back-to-top {
+  bottom: calc(1.15rem + env(safe-area-inset-bottom, 0px));
+}
+
 /* احترام تقليل الحركة */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -907,6 +1060,10 @@ select.input option {
   }
   .reveal,
   .reveal.is-visible {
+    transition: none;
+  }
+  .stage-parallax {
+    transform: none;
     transition: none;
   }
 }

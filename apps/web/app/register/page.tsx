@@ -3,13 +3,16 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState, type FormEvent } from "react";
-import { UserPlus, Loader2, Eye, EyeOff } from "lucide-react";
+import { UserPlus, Eye, EyeOff } from "lucide-react";
 import Logo from "@/components/Logo";
 import { useAuth } from "@/lib/auth";
 import { warmApi } from "@/lib/realtime";
+import TechSpinner from "@/components/ui/TechSpinner";
+import { useToast } from "@/components/ui/Toast";
 
 function RegisterForm() {
   const { register } = useAuth();
+  const toast = useToast();
   const router = useRouter();
   const params = useSearchParams();
   // security: only allow same-site relative paths — blocks open redirects via ?next=
@@ -30,9 +33,12 @@ function RegisterForm() {
     warmApi();
     try {
       await register(name, email, password, phone);
+      toast.success("تم إنشاء حسابك بنجاح", "رصيد ترحيبي 500 ج.م أُضيف إلى محفظتك — جاري تحويلك");
       router.push(nextUrl);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "تعذر إنشاء الحساب");
+      const msg = err instanceof Error ? err.message : "تعذر إنشاء الحساب";
+      setError(msg);
+      toast.error("تعذر إنشاء الحساب", msg);
     } finally {
       setBusy(false);
     }
@@ -93,7 +99,7 @@ function RegisterForm() {
       </div>
 
       <button type="submit" disabled={busy} className="btn btn-primary w-full !py-3.5">
-        {busy ? <Loader2 size={17} className="animate-spin" /> : <UserPlus size={17} />}
+        {busy ? <TechSpinner size={19} /> : <UserPlus size={17} />}
         {busy ? "جاري الإنشاء..." : "إنشاء الحساب"}
       </button>
 

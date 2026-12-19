@@ -2,7 +2,7 @@
 
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import Link from "next/link";
-import { Loader2 } from "lucide-react";
+import TechSpinner from "@/components/ui/TechSpinner";
 
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 type Size = "sm" | "md" | "lg";
@@ -54,7 +54,7 @@ export default function Button({
       disabled={disabled || loading}
       {...rest}
     >
-      {loading ? <Loader2 size={16} className="animate-spin" /> : icon}
+      {loading ? <TechSpinner size={16} /> : icon}
       {children}
       {!loading && endIcon}
     </button>

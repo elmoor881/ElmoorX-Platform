@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Wallet, ShoppingBag, KeyRound, Bell, ArrowLeft, Loader2, FlaskConical, Layers } from "lucide-react";
+import { Wallet, ShoppingBag, KeyRound, Bell, ArrowLeft, FlaskConical, Layers } from "lucide-react";
 import { api, egp, fmtDateTime, ORDER_STATUS, TX_KIND } from "@/lib/api";
 import { realtime } from "@/lib/realtime";
 import type { Order, Rental, Tx, AppNotification } from "@/lib/types";
 import { ErrorState } from "@/components/ui/States";
+import TechSpinner from "@/components/ui/TechSpinner";
 
 export default function DashboardHome() {
   const [orders, setOrders] = useState<Order[]>([]);
@@ -59,7 +60,7 @@ export default function DashboardHome() {
   if (loading) {
     return (
       <div className="grid place-items-center py-24">
-        <Loader2 size={30} className="animate-spin text-primary" />
+        <TechSpinner size={34} />
       </div>
     );
   }

@@ -1,16 +1,19 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { ShoppingBag, Loader2, Plus, X, Clock } from "lucide-react";
+import { ShoppingBag, Plus, X, Clock } from "lucide-react";
 import { api, egp, fmtDateTime, ORDER_STATUS } from "@/lib/api";
 import { realtime } from "@/lib/realtime";
 import { useAuth } from "@/lib/auth";
 import type { Order, Service } from "@/lib/types";
 import { EmptyState, LoadingState, ErrorState } from "@/components/ui/States";
 import Tabs from "@/components/ui/Tabs";
+import TechSpinner from "@/components/ui/TechSpinner";
+import { useToast } from "@/components/ui/Toast";
 
 function NewOrderModal({ services, onClose, onCreated, presetSlug = "" }: { services: Service[]; onClose: () => void; onCreated: () => void; presetSlug?: string }) {
   const { refresh } = useAuth();
+  const toast = useToast();
   const [serviceId, setServiceId] = useState(
     services.find((s) => s.slug === presetSlug)?.id || services[0]?.id || ""
   );
@@ -34,9 +37,12 @@ function NewOrderModal({ services, onClose, onCreated, presetSlug = "" }: { serv
     try {
       await api("/api/orders", { method: "POST", body: { service_id: serviceId, title, details } });
       await refresh(); // sync wallet balance immediately after the charge
+      toast.success("تم إنشاء طلبك بنجاح", "ستتابع حالته ونسبة الإنجاز لحظياً من هذه الصفحة");
       onCreated();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "تعذر إنشاء الطلب");
+      const msg = err instanceof Error ? err.message : "تعذر إنشاء الطلب";
+      setError(msg);
+      toast.error("تعذر إنشاء الطلب", msg);
       setBusy(false);
     }
   };
@@ -83,7 +89,7 @@ function NewOrderModal({ services, onClose, onCreated, presetSlug = "" }: { serv
         {error && <div className="rounded-xl bg-[var(--danger-soft)] border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] px-4 py-3 text-[13px] text-danger">{error}</div>}
 
         <button type="submit" disabled={busy} className="btn btn-primary w-full !py-3.5">
-          {busy ? <Loader2 size={17} className="animate-spin" /> : <ShoppingBag size={16} />}
+          {busy ? <TechSpinner size={17} /> : <ShoppingBag size={16} />}
           {busy ? "جاري الإنشاء..." : "تأكيد الطلب"}
         </button>
       </form>

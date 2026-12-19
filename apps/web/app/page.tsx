@@ -3,15 +3,7 @@ import Footer from "@/components/Footer";
 import Hero from "@/components/landing/Hero";
 import ServicesGrid from "@/components/landing/ServicesGrid";
 import FeaturedProjects from "@/components/landing/FeaturedProjects";
-import RentPreview from "@/components/landing/RentPreview";
-import DemoPreview from "@/components/landing/DemoPreview";
-import WhyUs from "@/components/landing/WhyUs";
-import MarketingSection from "@/components/landing/MarketingSection";
-import Process from "@/components/landing/Process";
-import StatsBand from "@/components/landing/StatsBand";
-import Testimonials from "@/components/landing/Testimonials";
-import FAQ from "@/components/landing/FAQ";
-import CTABand from "@/components/landing/CTABand";
+import LazySections from "@/components/landing/LazySections";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://elmoorx-web.onrender.com";
 
@@ -84,32 +76,8 @@ export default function Home() {
         {/* 3. featured projects */}
         <FeaturedProjects />
 
-        {/* 4. rentable projects */}
-        <RentPreview />
-
-        {/* 5. demo projects */}
-        <DemoPreview />
-
-        {/* 6. why ElmoorX */}
-        <WhyUs />
-
-        {/* 7. platform stats */}
-        <StatsBand />
-
-        {/* 7.5 client stories */}
-        <Testimonials />
-
-        {/* 8. how it works */}
-        <Process />
-
-        {/* marketing/media unit */}
-        <MarketingSection />
-
-        {/* 9. FAQ */}
-        <FAQ />
-
-        {/* 10. CTA + Footer */}
-        <CTABand />
+        {/* 4-10. below-the-fold — lazy chunks with skeleton fallbacks */}
+        <LazySections />
       </main>
       <Footer />
     </>

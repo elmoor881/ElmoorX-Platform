@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  PlayCircle, Loader2, MonitorPlay, RotateCcw, PauseCircle, Clock3,
+  PlayCircle, MonitorPlay, RotateCcw, PauseCircle, Clock3,
   ShieldAlert, MousePointerClick, LogIn, ExternalLink,
 } from "lucide-react";
 import { accentFor } from "@/components/ui/icons";
 import Badge from "@/components/ui/Badge";
 import CopyButton from "@/components/ui/CopyButton";
+import TechSpinner from "@/components/ui/TechSpinner";
 
 type Phase = "launch" | "starting" | "running" | "idle" | "paused" | "restarting" | "ended" | "unavailable";
 
@@ -209,7 +210,7 @@ export default function DemoSession({ id, name, demoUrl }: { id: string; name: s
           <div className="grid place-items-center text-center py-24 px-6">
             <span className="relative grid place-items-center w-20 h-20 mb-6">
               <span className="absolute inset-0 rounded-full border-2 border-line" />
-              <Loader2 size={34} className="animate-spin text-primary" />
+              <TechSpinner size={38} />
             </span>
             <h2 className="text-lg font-black text-content">جاري تهيئة النسخة التجريبية...</h2>
             <p className="mt-2 text-[13px] text-muted">تحضير البيانات وواجهة النظام — لحظات ويكون جاهزاً.</p>

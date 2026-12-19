@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Loader2, Save, User, Mail, Smartphone, ShieldCheck, CalendarDays, Wallet } from "lucide-react";
+import { Save, User, Mail, Smartphone, ShieldCheck, CalendarDays, Wallet } from "lucide-react";
 import { api, fmtDate, egp } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useToast } from "@/components/ui/Toast";
+import TechSpinner from "@/components/ui/TechSpinner";
 
 export default function ProfilePage() {
   const { user, updateUser, refresh } = useAuth();
@@ -76,7 +77,7 @@ export default function ProfilePage() {
         </div>
 
         <button type="submit" disabled={busy} className="btn btn-primary !py-3 !px-6 text-[14px]">
-          {busy ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
+          {busy ? <TechSpinner size={16} /> : <Save size={16} />}
           حفظ التغييرات
         </button>
       </form>

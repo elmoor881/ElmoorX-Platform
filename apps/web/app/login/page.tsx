@@ -3,14 +3,17 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState, type FormEvent } from "react";
-import { LogIn, Loader2, Info, Eye, EyeOff } from "lucide-react";
+import { LogIn, Info, Eye, EyeOff } from "lucide-react";
 import Logo from "@/components/Logo";
 import { useAuth } from "@/lib/auth";
 import { warmApi } from "@/lib/realtime";
 import CopyButton from "@/components/ui/CopyButton";
+import TechSpinner from "@/components/ui/TechSpinner";
+import { useToast } from "@/components/ui/Toast";
 
 function LoginForm() {
   const { login } = useAuth();
+  const toast = useToast();
   const router = useRouter();
   const params = useSearchParams();
   // security: only allow same-site relative paths — blocks open redirects via ?next=
@@ -29,9 +32,12 @@ function LoginForm() {
     warmApi();
     try {
       await login(email, password);
+      toast.success("تم تسجيل الدخول بنجاح", "أهلاً بعودتك إلى ElmoorX — جاري تحويلك إلى لوحة التحكم");
       router.push(nextUrl);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "تعذر تسجيل الدخول");
+      const msg = err instanceof Error ? err.message : "تعذر تسجيل الدخول";
+      setError(msg);
+      toast.error("تعذر تسجيل الدخول", msg);
     } finally {
       setBusy(false);
     }
@@ -90,7 +96,7 @@ function LoginForm() {
       </div>
 
       <button type="submit" disabled={busy} className="btn btn-primary w-full !py-3.5">
-        {busy ? <Loader2 size={17} className="animate-spin" /> : <LogIn size={17} />}
+        {busy ? <TechSpinner size={19} /> : <LogIn size={17} />}
         {busy ? "جاري الدخول..." : "تسجيل الدخول"}
       </button>
 

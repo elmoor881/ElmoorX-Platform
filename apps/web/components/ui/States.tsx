@@ -1,14 +1,15 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Loader2, SearchX, RefreshCw } from "lucide-react";
+import { SearchX, RefreshCw } from "lucide-react";
 import Button from "./Button";
+import TechSpinner from "./TechSpinner";
 
 export function LoadingState({ label = "جاري التحميل..." }: { label?: string }) {
   return (
     <div className="grid place-items-center py-16 text-center">
-      <Loader2 size={30} className="animate-spin text-primary" />
-      <p className="mt-3 text-[13px] text-muted font-bold">{label}</p>
+      <TechSpinner size={38} />
+      <p className="mt-4 text-[13px] text-muted font-bold">{label}</p>
     </div>
   );
 }

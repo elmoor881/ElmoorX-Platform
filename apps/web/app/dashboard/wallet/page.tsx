@@ -1,13 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Wallet, Loader2, PlusCircle, ArrowUpRight, ArrowDownLeft, Info } from "lucide-react";
+import { Wallet, PlusCircle, ArrowUpRight, ArrowDownLeft, Info } from "lucide-react";
 import { api, egp, fmtDateTime, TX_KIND } from "@/lib/api";
 import { realtime } from "@/lib/realtime";
 import { useAuth } from "@/lib/auth";
 import type { Tx } from "@/lib/types";
 import { EmptyState, LoadingState, ErrorState } from "@/components/ui/States";
 import { useToast } from "@/components/ui/Toast";
+import TechSpinner from "@/components/ui/TechSpinner";
 
 export default function WalletPage() {
   const { updateUser } = useAuth();
@@ -118,7 +119,7 @@ export default function WalletPage() {
             onChange={(e) => setAmount(e.target.value)}
           />
           <button type="submit" disabled={busy} className="btn btn-primary !py-3 shrink-0 text-[13px]">
-            {busy ? <Loader2 size={15} className="animate-spin" /> : "شحن"}
+            {busy ? <TechSpinner size={15} /> : "شحن"}
           </button>
         </form>
       </div>

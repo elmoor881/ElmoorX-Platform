@@ -4,21 +4,21 @@ import { useEffect, useState } from "react";
 import CountUp from "@/components/CountUp";
 import Reveal from "@/components/Reveal";
 import { realtime } from "@/lib/realtime";
+import { loadSite } from "@/lib/site";
 
 export default function StatsBand() {
   const [stats, setStats] = useState({ stat_projects: 12, stat_clients: 40, stat_satisfaction: 98, stat_rentals: 30 });
   const [online, setOnline] = useState<number | null>(null);
 
   useEffect(() => {
-    fetch("/api/site")
-      .then((r) => r.json())
-      .then((d) => {
-        const s = d?.settings || {};
+    // single-flight cached fetch — shared with the hero (lazy connection)
+    loadSite()
+      .then((s: Record<string, unknown>) => {
         setStats({
-          stat_projects: parseInt(s.stat_projects) || 12,
-          stat_clients: parseInt(s.stat_clients) || 40,
-          stat_satisfaction: parseInt(s.stat_satisfaction) || 98,
-          stat_rentals: parseInt(s.stat_rentals) || 30,
+          stat_projects: parseInt(String(s.stat_projects)) || 12,
+          stat_clients: parseInt(String(s.stat_clients)) || 40,
+          stat_satisfaction: parseInt(String(s.stat_satisfaction)) || 98,
+          stat_rentals: parseInt(String(s.stat_rentals)) || 30,
         });
       })
       .catch(() => {});

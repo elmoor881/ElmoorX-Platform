@@ -4,13 +4,15 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
-  LayoutDashboard, ShoppingBag, KeyRound, Wallet, Bell, User, LogOut, Loader2, X, Menu,
+  LayoutDashboard, ShoppingBag, KeyRound, Wallet, Bell, User, LogOut, X, Menu,
   Repeat, FlaskConical, Layers, ReceiptText, Settings, ChevronLeft, ExternalLink,
 } from "lucide-react";
 import Logo from "@/components/Logo";
 import { useAuth } from "@/lib/auth";
 import { egp, api } from "@/lib/api";
 import { realtime, startRealtime, warmApi } from "@/lib/realtime";
+import TechSpinner from "@/components/ui/TechSpinner";
+import { useToast } from "@/components/ui/Toast";
 import type { AppNotification } from "@/lib/types";
 
 const NAV = [
@@ -33,22 +35,15 @@ const GROUP_TITLES: [number, string][] = [
   [8, "الحساب"],
 ];
 
-interface Toast {
-  id: number;
-  title: string;
-  body?: string;
-}
-
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const { user, loading, logout } = useAuth();
+  const toast = useToast();
   const router = useRouter();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [unread, setUnread] = useState(0);
   const [online, setOnline] = useState<number | null>(null);
   const [rtStatus, setRtStatus] = useState("idle");
-  const [toasts, setToasts] = useState<Toast[]>([]);
-  const toastId = useRef(0);
 
   // auth guard
   useEffect(() => {
@@ -85,20 +80,18 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     const off = realtime.onEvent((ev) => {
       if (ev.type === "notification") {
         load();
-        const n = ev.notification as { title?: string; body?: string };
-        toastId.current += 1;
-        const t = { id: toastId.current, title: n.title || "إشعار جديد", body: n.body };
-        setToasts((prev) => [...prev.slice(-2), t]);
-        setTimeout(() => setToasts((prev) => prev.filter((x) => x.id !== t.id)), 6000);
+        const n = ev.notification as { title?: string; body?: string; kind?: string };
+        const kind = n.kind === "error" ? "error" : n.kind === "warning" ? "warning" : n.kind === "success" ? "success" : "info";
+        toast.push(kind as "info", n.title || "إشعار جديد", n.body);
       }
     });
     return () => off();
-  }, [user]);
+  }, [user, toast]);
 
   if (loading || !user) {
     return (
       <div className="min-h-screen grid place-items-center">
-        <Loader2 size={32} className="animate-spin text-primary" />
+        <TechSpinner size={44} />
       </div>
     );
   }
@@ -234,19 +227,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </header>
 
         <main className="grow p-4 sm:p-6">{children}</main>
-      </div>
-
-      {/* realtime toasts — pushed by WS, never polled */}
-      <div className="fixed bottom-5 start-5 z-[80] space-y-2.5 w-80 max-w-[90vw]">
-        {toasts.map((t) => (
-          <div key={t.id} className="glass-strong p-4 border-[color-mix(in_srgb,var(--primary)_35%,var(--border))] animate-toast">
-            <div className="flex items-center gap-2 font-extrabold text-content text-[14px]">
-              <span className="w-2 h-2 rounded-full bg-primary pulse-dot" />
-              {t.title}
-            </div>
-            {t.body && <p className="mt-1.5 text-[12.5px] text-muted leading-6">{t.body}</p>}
-          </div>
-        ))}
       </div>
     </div>
   );

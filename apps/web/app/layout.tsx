@@ -7,9 +7,13 @@ import { ToastProvider } from "@/components/ui/Toast";
 import ServiceWorker from "@/components/ServiceWorker";
 import BackToTop from "@/components/BackToTop";
 import Onboarding from "@/components/Onboarding";
+import RouteProgress from "@/components/RouteProgress";
+import { Suspense } from "react";
 
 /* ElmoorX identity v7 typography — Arabic → IBM Plex Sans Arabic,
-   Latin → Inter (the exact pair specified by the official brand kit). */
+   Latin → Inter (the exact pair specified by the official brand kit).
+   One Inter instance serves both body & display (intensive compression:
+   one font file set instead of two). */
 const arabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic", "latin"],
   variable: "--font-arabic",
@@ -23,15 +27,11 @@ const latin = Inter({
   display: "swap",
 });
 
-const display = Inter({
-  subsets: ["latin"],
-  variable: "--font-display-x",
-  display: "swap",
-});
-
 const mono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono-x",
+  weight: ["400", "500", "600"],
+  display: "swap",
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://elmoorx-web.onrender.com";
@@ -120,12 +120,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body
-        className={`${arabic.variable} ${latin.variable} ${display.variable} ${mono.variable} antialiased`}
+        className={`${arabic.variable} ${latin.variable} ${mono.variable} antialiased`}
       >
         <ThemeProvider>
           <AuthProvider>
             <ToastProvider>
               {children}
+              <Suspense fallback={null}>
+                <RouteProgress />
+              </Suspense>
               <BackToTop />
               <ServiceWorker />
               <Onboarding />

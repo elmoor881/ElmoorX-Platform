@@ -1,11 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Megaphone, BarChart3, Camera, Clapperboard, PenTool, Search, Send, Loader2, CheckCircle2, Share2, Globe, Mail, Music2 } from "lucide-react";
+import { Megaphone, BarChart3, Camera, Clapperboard, PenTool, Search, Send, CheckCircle2, Share2, Globe, Mail, Music2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import ReadingProgress from "@/components/ui/ReadingProgress";
+import TechSpinner from "@/components/ui/TechSpinner";
+import { useToast } from "@/components/ui/Toast";
 
 const SERVICES = [
   { icon: Megaphone, title: "إدارة الحملات الإعلانية", desc: "تخطيط وتشغيل حملات فيسبوك وإنستجرام وجوجل وتيك توك باستهداف دقيق للسوق المصري، مع تقارير أسبوعية ولوحة لحظية داخل المنصة." },
@@ -25,6 +27,7 @@ const CHANNELS = [
 ];
 
 export default function MarketingPage() {
+  const toast = useToast();
   const [form, setForm] = useState({ name: "", email: "", phone: "", service: "إدارة الحملات الإعلانية", message: "" });
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
@@ -43,8 +46,11 @@ export default function MarketingPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "تعذر الإرسال");
       setDone(true);
+      toast.success("وصلنا طلبك بنجاح", "سيتواصل فريق التسويق معك خلال 24 ساعة لمناقشة خطة مشروعك");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "تعذر الإرسال");
+      const msg = err instanceof Error ? err.message : "تعذر الإرسال";
+      setError(msg);
+      toast.error("تعذر إرسال الطلب", msg);
     } finally {
       setBusy(false);
     }
@@ -166,7 +172,7 @@ export default function MarketingPage() {
                     />
                     {error && <div className="rounded-xl bg-[var(--danger-soft)] border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] px-4 py-3 text-[13px] text-danger">{error}</div>}
                     <button type="submit" disabled={busy} className="btn btn-primary w-full !py-3.5">
-                      {busy ? <Loader2 size={17} className="animate-spin" /> : <Send size={16} />}
+                      {busy ? <TechSpinner size={17} /> : <Send size={16} />}
                       {busy ? "جاري الإرسال..." : "أرسل الطلب"}
                     </button>
                   </>

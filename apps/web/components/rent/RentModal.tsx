@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { KeyRound, X, Loader2, CalendarClock, ShieldCheck } from "lucide-react";
+import { KeyRound, X, CalendarClock, ShieldCheck } from "lucide-react";
 import { api, egp } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import type { RentProject } from "@/lib/types";
+import TechSpinner from "@/components/ui/TechSpinner";
+import { useToast } from "@/components/ui/Toast";
 
 /**
  * Rental flow modal — same business logic as before (POST /api/rentals),
@@ -13,6 +15,7 @@ import type { RentProject } from "@/lib/types";
  */
 export default function RentModal({ project, onClose }: { project: RentProject; onClose: () => void }) {
   const { user, refresh } = useAuth();
+  const toast = useToast();
   const [months, setMonths] = useState(3);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -36,8 +39,11 @@ export default function RentModal({ project, onClose }: { project: RentProject; 
       await api("/api/rentals", { method: "POST", body: { project_id: project.id, months } });
       await refresh(); // sync wallet balance immediately after the charge
       setDone(true);
+      toast.success("تم إرسال طلب الاستئجار", `طلب «${project.name}» قيد التأكيد — سيصلك إشعار لحظي فور التفعيل`);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "تعذر إرسال الطلب");
+      const msg = e instanceof Error ? e.message : "تعذر إرسال الطلب";
+      setError(msg);
+      toast.error("تعذر إرسال الطلب", msg);
     } finally {
       setBusy(false);
     }
@@ -109,7 +115,7 @@ export default function RentModal({ project, onClose }: { project: RentProject; 
 
             {user ? (
               <button onClick={submit} disabled={busy} className="btn btn-primary w-full !py-3.5">
-                {busy ? <Loader2 size={17} className="animate-spin" /> : <CalendarClock size={17} />}
+                {busy ? <TechSpinner size={19} /> : <CalendarClock size={17} />}
                 {busy ? "جاري الإرسال..." : "تأكيد الاستئجار والدفع من المحفظة"}
               </button>
             ) : (
